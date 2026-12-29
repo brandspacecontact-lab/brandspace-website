@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Brandspace: test page</title>
+  <meta name="description" content="A test page for Brandspace, a marketing agency. The real website is coming.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ground: #f7f7f7;
+      --ink: #171717;
+      --soft: #525252;
+      --rule: #d4d4d4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #141414;
+        --ink: #f2f2f2;
+        --soft: #b3b3b3;
+        --rule: #383838;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+    main { flex: 1; }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.75rem, 11vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
+    }
+    p { margin: 0; max-width: 34rem; text-wrap: pretty; }
+    .lead { font-size: 1.375rem; line-height: 1.4; }
+    .status { margin-top: 0.75rem; color: var(--soft); }
+    section { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li + li { margin-top: 0.5rem; }
+    footer { margin-top: 3rem; color: var(--soft); font-size: 0.9375rem; }
+    @media (min-width: 48rem) {
+      .page { padding: 7rem 3rem 2rem; }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 5rem;
+        padding-top: 2rem;
+      }
+      h2 { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <h1>Brandspace</h1>
+      <p class="lead">Brandspace is a marketing agency.</p>
+      <p class="status">This is a test page. The real website is coming.</p>
+
+      <section aria-labelledby="tests">
+        <h2 id="tests">What this page tests</h2>
+        <ul>
+          <li>Page sent from our office</li>
+          <li>Saved on GitHub</li>
+          <li>Put online by AWS</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Version 1</p>
+    </footer>
+  </div>
+</body>
+</html>
