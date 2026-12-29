@@ -50,6 +50,11 @@
     p { margin: 0; max-width: 34rem; text-wrap: pretty; }
     .lead { font-size: 1.375rem; line-height: 1.4; }
     .status { margin-top: 0.75rem; color: var(--soft); }
+    .lion { display: block; width: min(100%, 17rem); height: auto; margin: 2rem auto 0; }
+    @media (min-width: 64rem) {
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem; align-items: center; }
+      .lion { width: 100%; margin: 0; }
+    }
     section { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
     h2 { margin: 0 0 0.75rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
     ul { margin: 0; padding-left: 1.25rem; }
@@ -71,9 +76,50 @@
 <body>
   <div class="page">
     <main>
-      <h1>Brandspace</h1>
-      <p class="lead">Brandspace is a marketing agency run by Akhil.</p>
-      <p class="status">This is a test page. The real website is coming.</p>
+      <div class="hero">
+        <div>
+          <h1>Brandspace</h1>
+          <p class="lead">Brandspace is a marketing agency run by Akhil.</p>
+          <p class="status">This is a test page. The real website is coming.</p>
+        </div>
+
+        <svg class="lion" viewBox="0 0 400 400" width="320" height="320" role="img" aria-label="Drawing of a lion's face with a brown mane">
+          <path id="mane" d="M360 200Q411 242 348 261Q379 319 313 313Q319 379 261 348Q242 411 200 360Q158 411 139 348Q81 379 87 313Q21 319 52 261Q-11 242 40 200Q-11 158 52 139Q21 81 87 87Q81 21 139 52Q158-11 200 40Q242-11 261 52Q319 21 313 87Q379 81 348 139Q411 158 360 200Z" fill="#7a3f1d"/>
+          <path id="mane-inner" transform="translate(200 200) rotate(11.25) scale(.82) translate(-200 -200)" d="M360 200Q411 242 348 261Q379 319 313 313Q319 379 261 348Q242 411 200 360Q158 411 139 348Q81 379 87 313Q21 319 52 261Q-11 242 40 200Q-11 158 52 139Q21 81 87 87Q81 21 139 52Q158-11 200 40Q242-11 261 52Q319 21 313 87Q379 81 348 139Q411 158 360 200Z" fill="#b4641f"/>
+          <g fill="#eeb04a">
+            <circle cx="122" cy="116" r="36"/>
+            <circle cx="278" cy="116" r="36"/>
+          </g>
+          <g fill="#7a3f1d">
+            <circle cx="122" cy="116" r="18"/>
+            <circle cx="278" cy="116" r="18"/>
+          </g>
+          <path d="M200 100C268 100 298 148 298 204C298 274 246 326 200 326C154 326 102 274 102 204C102 148 132 100 200 100Z" fill="#eeb04a"/>
+          <g fill="#fbe8c2">
+            <circle cx="174" cy="258" r="34"/>
+            <circle cx="226" cy="258" r="34"/>
+            <ellipse cx="200" cy="292" rx="30" ry="22"/>
+          </g>
+          <g fill="#10271c">
+            <ellipse cx="160" cy="188" rx="11" ry="13"/>
+            <ellipse cx="240" cy="188" rx="11" ry="13"/>
+            <path d="M170 224Q200 212 230 224Q224 246 200 254Q176 246 170 224Z"/>
+            <circle cx="164" cy="256" r="3"/>
+            <circle cx="179" cy="252" r="3"/>
+            <circle cx="221" cy="252" r="3"/>
+            <circle cx="236" cy="256" r="3"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="164" cy="183" r="4"/>
+            <circle cx="244" cy="183" r="4"/>
+          </g>
+          <g fill="none" stroke="#10271c" stroke-width="5" stroke-linecap="round">
+            <path d="M140 164Q160 154 179 167"/>
+            <path d="M260 164Q240 154 221 167"/>
+            <path d="M200 254V270Q186 288 168 276M200 270Q214 288 232 276"/>
+          </g>
+        </svg>
+      </div>
 
       <section aria-labelledby="tests">
         <h2 id="tests">What this page tests</h2>
@@ -86,7 +132,7 @@
     </main>
 
     <footer>
-      <p>Version 4</p>
+      <p>Version 5</p>
     </footer>
   </div>
 </body>
