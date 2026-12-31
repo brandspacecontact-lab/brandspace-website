@@ -50,6 +50,8 @@
     });
   });
 
+  d.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhones show the press on cards and buttons
+
   /* motion: it answers the mouse, never the scroll bar */
   const g = window.gsap; if (!g || calm) return;
   if (fine) $$('.art,[data-tilt]').forEach(box => { // near things move more than far things, like looking through a window
