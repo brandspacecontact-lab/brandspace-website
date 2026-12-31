@@ -1,0 +1,98 @@
+{
+ "slug": "hospitals",
+ "name": "Hospitals",
+ "title": "Hospital Digital Marketing Agency | Brandspace",
+ "description": "Department pages, Maps, content and ads for hospitals, factual and careful with medical claims. By Brandspace, Kalyan.",
+ "h1": "Hospital digital marketing, kept factual",
+ "answer": "Hospital digital marketing puts correct facts in front of patients and families: departments, doctors, emergency contacts, facilities and how to reach the right desk. Brandspace, a marketing agency in Kalyan, offers hospital digital marketing: department pages, Google profiles, search ads and health information, with India's medical advertising rules in mind.",
+ "short": "Department pages, Maps and enquiries, with factual medical content.",
+ "included": [
+  {
+   "t": "Department and doctor pages",
+   "d": "A page for each department patients search for, and a directory with every doctor's qualification, registration and timings.",
+   "link": "/services/web-development-seo/"
+  },
+  {
+   "t": "Google profile per location",
+   "d": "One accurate profile for each building, with the right entrance, emergency number and hours.",
+   "link": "/services/google-business-profile/"
+  },
+  {
+   "t": "Factual search ads",
+   "d": "Ads that name the department, the location and the number to call, worded as plain information.",
+   "link": "/services/google-ads/"
+  },
+  {
+   "t": "Enquiry routing",
+   "d": "Calls, forms and WhatsApp messages sent to the right desk. Hospital staff answer every medical question.",
+   "link": "/services/ai-automation/"
+  }
+ ],
+ "problems": [
+  {
+   "t": "One website, many front doors",
+   "d": "OPD, emergency, diagnostics and insurance share one number and one contact page. A worried family has to guess who will answer."
+  },
+  {
+   "t": "Department pages say very little",
+   "d": "A heading, a stock photo and two lines do not tell a patient what the department treats or which doctor sits on Thursday."
+  },
+  {
+   "t": "Many people publish",
+   "d": "Marketing staff, doctors and outside vendors all post in the hospital's name. One careless claim becomes the hospital's problem."
+  }
+ ],
+ "good": "Choose this if patients struggle to reach the correct department and your doctors are ready to check the medical content. It will not suit a hospital that wants cure rates or patient stories at the centre of its campaigns.",
+ "honest": "Brandspace cannot promise admissions, rankings or a cost per patient. Final medical and legal approval has to come from the hospital.",
+ "faqs": [
+  {
+   "q": "How is hospital marketing different from clinic marketing?",
+   "a": "A clinic usually needs people to know one or two doctors and one address. A hospital has departments, shifts, many doctors and sometimes several buildings, so structure comes first: which page, profile and phone number belongs to which service. Approval also takes longer, because medical, legal and administration teams all have a say in what is published."
+  },
+  {
+   "q": "Should every department have its own page?",
+   "a": "Yes, for every department that patients look for by name, such as orthopaedics, maternity or cardiology. The page should say what the department treats, who the doctors are, when they are available, which facilities it has and which number to call. Internal departments such as stores or billing can share one page with contact details."
+  },
+  {
+   "q": "How should a hospital with several locations set up Google profiles?",
+   "a": "Create one Google Business Profile for each location, with the same hospital name, its own address and its own phone number. Google's guidelines also allow a separate profile for a public-facing department that works as a distinct unit, for example with its own entrance. Doctors whom patients can contact directly there may have their own profile too."
+  },
+  {
+   "q": "How can a hospital track enquiries without exposing patient data?",
+   "a": "Count the enquiry and leave the illness out of the report. Record the date, the channel and the department, and keep names, numbers and symptoms inside the hospital's own system. India's Digital Personal Data Protection Rules, notified in November 2025, bring in consent duties over eighteen months. Ask your legal adviser how they apply to your forms."
+  },
+  {
+   "q": "Which medical claims should a hospital never publish?",
+   "a": "Leave out promises of cure, success percentages, claims to be better than other hospitals and anything you cannot prove. The National Medical Commission guidelines of 6 October 2026 limit hospital advertising to factual details such as departments, facilities, emergency services, accreditation and charges. State clinical establishment law comes first where the two conflict, so check the current rule in your state."
+  }
+ ],
+ "links": [
+  {
+   "href": "/industries/clinics/",
+   "text": "clinic marketing"
+  },
+  {
+   "href": "/services/web-development-seo/",
+   "text": "hospital website and SEO"
+  },
+  {
+   "href": "/services/google-ads/",
+   "text": "search ads"
+  },
+  {
+   "href": "/industries/",
+   "text": "all industries"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk about your business"
+  }
+ ],
+ "cta": "Tell us which department is hardest to find.",
+ "sources": [
+  {
+   "t": "NMC guidelines on ethical advertising and public communication, October 2026 (copy at Medical Dialogues)",
+   "u": "https://medicaldialogues.in/pdf_upload/2026/10/07/nmc-guidelines-on-ethical-advertising-and-public-communication-478642.pdf"
+  }
+ ]
+}

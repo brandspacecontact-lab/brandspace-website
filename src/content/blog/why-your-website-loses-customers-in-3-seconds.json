@@ -1,0 +1,165 @@
+{
+ "slug": "why-your-website-loses-customers-in-3-seconds",
+ "title": "Why Your Website Loses Customers in 3 Seconds",
+ "description": "Slow loading, a vague first screen and hidden buttons send visitors away. How to find the problem and fix it, starting with your own phone.",
+ "h1": "Why your website loses customers in the first 3 seconds",
+ "category": "Websites",
+ "author": "Brandspace",
+ "date": "2026-08-21",
+ "modified": "2026-12-31",
+ "answer": "Websites lose customers in the first three seconds when the page loads slowly, does not say what the business is, or hides the way to make contact. Compress large images, remove scripts you do not use, write a plain headline with your service and area, and keep the call and WhatsApp buttons in view.",
+ "body": [
+  {
+   "p": "Think of someone standing in the ticket queue at Kalyan station with a weak signal, tapping your link. The screen stays white. A banner appears, then jumps down as a photo loads. A pop-up asks for an email address. They go back and tap the next result."
+  },
+  {
+   "p": "Your analytics will record a short visit. It will not tell you why."
+  },
+  {
+   "h2": "Is three seconds a real number?"
+  },
+  {
+   "p": "It comes from Google. In September 2016 Google wrote that 53% of mobile visits are likely to be abandoned if a page takes longer than three seconds to load. The figure used global data from March 2016, from about 3,700 mobile sites that shared their analytics. It is old, so treat three seconds as a warning line and trust your own visitors more."
+  },
+  {
+   "p": "Phones matter a lot here. StatCounter put mobile at about 84% of web traffic in India in November 2026."
+  },
+  {
+   "h2": "What is a visitor checking in those seconds?"
+  },
+  {
+   "ol": [
+    "Is it opening? Something useful has to show quickly.",
+    "Is this the right place? The headline should repeat what they searched for.",
+    "Can I do what I came for? The phone number, price, address or booking button should be visible."
+   ]
+  },
+  {
+   "h2": "What usually makes a site slow?"
+  },
+  {
+   "ul": [
+    "Photos straight from a camera, several megabytes each, shown at the width of a phone",
+    "A video or a slider at the top of the homepage",
+    "Chat boxes, trackers and pop-ups added over the years and never removed",
+    "Page builders that load tools for features you do not use",
+    "Six font styles where two would do",
+    "Hosting that takes a long time to answer"
+   ]
+  },
+  {
+   "p": "Photos are the easiest repair. Resize them to the size they are shown at and save them in a modern format such as WebP. Your developer can also set pictures lower on the page to load only when someone scrolls near them."
+  },
+  {
+   "h2": "How fast is fast enough?"
+  },
+  {
+   "p": "Google publishes three measures called Core Web Vitals. A page does well when at least three out of four visits meet all of these:"
+  },
+  {
+   "ul": [
+    "The main content shows within 2.5 seconds (Largest Contentful Paint).",
+    "The page reacts to a tap within 200 milliseconds (Interaction to Next Paint).",
+    "Things barely move while loading (Cumulative Layout Shift of 0.1 or less)."
+   ]
+  },
+  {
+   "p": "Paste your address into PageSpeed Insights, Google's free tool. Read the section on real users first, if your site has enough visitors for one. The score below it comes from a single test and changes from run to run."
+  },
+  {
+   "h2": "What should the first screen say?"
+  },
+  {
+   "p": "It should say what you do, where you do it and what to do next. 'Welcome to our website' says none of these. 'Laptop repair in Kalyan West. Call or book a slot.' says all three in one line."
+  },
+  {
+   "p": "Make the phone number a link that dials. Add a WhatsApp button. Keep both where a thumb can reach them, and do not let a pop-up cover either one."
+  },
+  {
+   "p": "Match the headline to the search as well. Someone who tapped a result for 'sofa cleaning' should land on a page that says sofa cleaning, with the price or price range close by."
+  },
+  {
+   "h2": "How do you test your own site in five minutes?"
+  },
+  {
+   "ol": [
+    "Switch off Wi-Fi and open your site on mobile data, in a private tab.",
+    "Count slowly until you can read the headline.",
+    "Hand the phone to someone who does not know your business. Ask what you sell and where.",
+    "Ask them to contact you. Watch where the thumb goes and say nothing.",
+    "Write down each moment they stop."
+   ]
+  },
+  {
+   "p": "Do this before you pay for a redesign. The notes tell you, and your developer, what actually needs work."
+  },
+  {
+   "h2": "Which repair comes first?"
+  },
+  {
+   "p": "Go from the quickest job to the longest:"
+  },
+  {
+   "ol": [
+    "Correct the headline, the phone number and the buttons.",
+    "Compress the pictures on your five most visited pages.",
+    "Remove old scripts and pop-ups.",
+    "Ask your host about slow response times, and move if nothing changes.",
+    "Redesign only if the site still fails the phone test."
+   ]
+  },
+  {
+   "p": "Test again on mobile data after each step. If step two solves it, stop there and spend the money on something else."
+  },
+  {
+   "h2": "What can you ask your developer?"
+  },
+  {
+   "ul": [
+    "Which scripts load on the homepage, and who still uses each one?",
+    "What is the largest picture on the page, in kilobytes?",
+    "Do all pictures have a width and height set, so the page does not jump?",
+    "Can we see the Core Web Vitals report in Search Console?"
+   ]
+  },
+  {
+   "p": "Clear answers to these four questions are a good sign. If nobody knows which scripts are running, begin there."
+  },
+  {
+   "p": "A quicker page helps everything that sends people to it. If you pay for ads, some of the clicks you buy are lost while the page loads. [How to build a digital marketing funnel that converts](/blog/digital-marketing-funnel-that-converts/) shows how to spot that leak, and the [local SEO playbook](/blog/local-seo-guide-for-small-businesses/) explains what the page should say. Our [website development and SEO service](/services/web-development-seo/) covers the technical side. AI tools also need to open and read your pages, which is part of our [GEO and AEO work](/services/geo-aeo/)."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is a good loading time for a small business website?",
+   "a": "Aim to show the main content within 2.5 seconds on a phone. Google calls that level good for Largest Contentful Paint, its measure of loading. Test on mobile data as well as office Wi-Fi. If a simple five-page site misses the mark, look first at the size of its pictures and the scripts it loads."
+  },
+  {
+   "q": "How do I check my website speed for free?",
+   "a": "Use PageSpeed Insights from Google. Paste your web address, choose the mobile result and read the list of problems. Search Console also has a Core Web Vitals report if your site gets enough visits. Then open the site on your own phone with mobile data, because a tool cannot tell you whether the words are clear."
+  },
+  {
+   "q": "Will a faster website improve my Google ranking?",
+   "a": "It may help a little. Google says its ranking systems use Core Web Vitals, and also that it looks for the most relevant content even when the page experience is poor. Speed helps most when several useful pages compete for the same search. Fix the speed for your visitors first and treat any ranking gain as a bonus."
+  }
+ ],
+ "related": [
+  "digital-marketing-funnel-that-converts",
+  "local-seo-guide-for-small-businesses"
+ ],
+ "service": "/services/web-development-seo/",
+ "sources": [
+  {
+   "t": "Google: the need for mobile speed (2016)",
+   "u": "https://blog.google/products/admanager/the-need-for-mobile-speed/"
+  },
+  {
+   "t": "StatCounter: phone, computer and tablet share in India",
+   "u": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india"
+  },
+  {
+   "t": "web.dev: Web Vitals",
+   "u": "https://web.dev/articles/vitals"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+/portfolio /work/ 301
+/portfolio/casa-de-grande /work/#casa-de-grande 301
+/portfolio/bar-code /work/#bar-code 301
+/brand/brandspace-logo.png /img/icon-512.png 301
+/portfolio/* /work/ 301
+/book-slot /contact/ 301
+/blog/category/* /blog/ 301
+/login /portal/ 302

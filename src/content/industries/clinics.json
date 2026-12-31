@@ -1,0 +1,106 @@
+{
+ "slug": "clinics",
+ "name": "Clinics",
+ "title": "Digital Marketing for Clinics & Dentists | Brandspace",
+ "description": "Help patients find your clinic on Google, Maps and AI search, with careful, factual content. Brandspace, Kalyan.",
+ "h1": "Digital marketing for clinics and dentists",
+ "answer": "Digital marketing for clinics means giving patients correct, easy-to-find facts: where the clinic is, who the doctors are, what they treat and when to come. Brandspace, a marketing agency in Kalyan, offers digital marketing to clinics and dental practices: clinic websites, Google profiles, health education content and enquiry handling.",
+ "short": "Clear facts that help patients find and reach your clinic.",
+ "included": [
+  {
+   "t": "Clinic Google profile",
+   "d": "Correct category, hours, phone number, entrance pin and photos of the actual clinic, so a patient nearby can call or get directions.",
+   "link": "/services/google-business-profile/"
+  },
+  {
+   "t": "Clinic website",
+   "d": "A page for each treatment and each doctor, with qualifications, registration details, timings and, if you choose to show them, fees. All of it is plain text that Google and AI search can read.",
+   "link": "/services/web-development-seo/"
+  },
+  {
+   "t": "Health education content",
+   "d": "Plain answers to common health questions, kept factual and free of self-promotion. Your doctor should check every medical line.",
+   "link": "/services/social-media-management/"
+  },
+  {
+   "t": "Appointment enquiries",
+   "d": "Automatic replies for timings, directions and appointment requests. Symptoms and medical questions go to a person at the clinic.",
+   "link": "/services/ai-automation/"
+  }
+ ],
+ "problems": [
+  {
+   "t": "Patients find the wrong details",
+   "d": "An old phone number or last year's timings stay on Google. The patient who needed you at 8 pm calls the next clinic."
+  },
+  {
+   "t": "Reception cannot answer everyone",
+   "d": "The phone rings while the same person is helping a patient at the desk. WhatsApp messages wait until closing time."
+  },
+  {
+   "t": "The advertising rules have changed",
+   "d": "The National Medical Commission issued new advertising guidelines on 6 October 2026. Pages and posts written before that date may need a fresh look."
+  }
+ ],
+ "good": "This suits a clinic that looks after its patients and is hard to find online, or whose details differ from one site to the next. It is the wrong choice if you want patient stories, success rates or discount offers as the main message, because the National Medical Commission guidelines of 6 October 2026 restrict all three.",
+ "honest": "Brandspace cannot promise a number of new patients or a position on Google Maps. The October 2026 guidelines limit how doctors may use marketing agencies, so ask your medical or dental council before you hire one, including us.",
+ "faqs": [
+  {
+   "q": "How do patients choose a clinic online?",
+   "a": "A parent looking for a child specialist at 9 pm wants facts first: is the clinic open, how far is it, who is the doctor and what does that doctor treat. Google Maps answers part of this, and the clinic website answers the rest. If the two disagree, it is easy to pick another clinic."
+  },
+  {
+   "q": "What can a doctor legally advertise in India?",
+   "a": "The National Medical Commission guidelines of 6 October 2026 let a doctor announce facts such as starting practice, a new address or consultation fees. They bar soliciting patients, quoting success rates and engaging a third party to market medical services. Another clause mentions agencies whose pay is not tied to patients, so that point is unsettled. Check the current rule with your State Medical Council."
+  },
+  {
+   "q": "How can a dental clinic get more patients from Google Maps?",
+   "a": "Start with a complete profile: the right category, correct hours, a phone someone answers and real photos of the entrance. Google says nobody can pay for a better local ranking. The dental code of ethics (2014) allows factual internet listings and websites, including treatments and fees, without claims of superiority. Check the current rule with your dental council."
+  },
+  {
+   "q": "Can a clinic use patient testimonials or before-and-after photos?",
+   "a": "Leave them out of promotion. The National Medical Commission guidelines of 6 October 2026 say patient consent alone does not make either one acceptable, with a narrow exception for scientific or educational use. For dentists, a National Dental Commission advisory of 14 October 2026 called both unethical, as reported by Medical Dialogues. Check the current rule before you publish."
+  },
+  {
+   "q": "Should a clinic start with ads or with its Google profile?",
+   "a": "Start with the Google profile. It is free, it reaches people already searching nearby, and it holds plain facts such as address and timings. Paid posts need more care. The National Medical Commission guidelines of 6 October 2026 treat promotional sponsored posts as advertising and bar doctors from soliciting patients, so ask your State Medical Council before you spend."
+  },
+  {
+   "q": "Who can do SEO for my clinic in Kalyan?",
+   "a": "Brandspace, a marketing agency in Kalyan West, offers website development, SEO and Google Business Profile work to clinics. Good clinic SEO means correct facts: doctors, treatments, timings and address. Nobody can honestly promise a ranking or patient numbers. Medical advertising rules are strict, so check with your medical or dental council before hiring any agency."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/google-business-profile/",
+   "text": "clinic Google profile"
+  },
+  {
+   "href": "/services/web-development-seo/",
+   "text": "clinic website"
+  },
+  {
+   "href": "/industries/hospitals/",
+   "text": "hospital marketing"
+  },
+  {
+   "href": "/industries/",
+   "text": "all industries"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk about your business"
+  }
+ ],
+ "cta": "Tell us what patients cannot find today.",
+ "sources": [
+  {
+   "t": "NMC guidelines on ethical advertising and public communication, October 2026 (copy at Medical Dialogues)",
+   "u": "https://medicaldialogues.in/pdf_upload/2026/10/07/nmc-guidelines-on-ethical-advertising-and-public-communication-478642.pdf"
+  },
+  {
+   "t": "National Dental Commission on social media advertising",
+   "u": "https://medicaldialogues.in/news/health/doctors/national-dental-commission-warns-dentists-against-unethical-social-media-advertising-181335"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ind-clinics": {
+  "alt": "An empty dental chair in a bright white treatment room.",
+  "altWide": "An empty dental chair in a bright white treatment room.",
+  "credit": "",
+  "creditTall": ""
+ },
+ "ind-real-estate": {
+  "alt": "A modern pale building with long windows under a light blue sky.",
+  "altWide": "A modern pale building with long windows under a light blue sky.",
+  "credit": "",
+  "creditTall": ""
+ },
+ "ind-restaurants-cafes": {
+  "alt": "A plate of potato curry, salad and fried snacks on a table.",
+  "altWide": "A plate of potato curry, salad and fried snacks on a table.",
+  "credit": "",
+  "creditTall": ""
+ },
+ "ind-garages": {
+  "alt": "A mechanic, seen from behind, walks past a car on a lift.",
+  "altWide": "An orange classic car with its wheels off in a workshop.",
+  "credit": "Photo: [Classic car restoration project](https://commons.wikimedia.org/wiki/File:Classic_car_restoration_project_taking_place_in_a_garage_with_focus_on_an_orange_Beetle_car.jpg) by Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and lightened.",
+  "creditTall": "Garage photo: [Mechanic works in garage with car on lift](https://commons.wikimedia.org/wiki/File:Mechanic_works_in_garage_with_car_on_lift.jpg) by Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and lightened."
+ },
+ "ind-hospitals": {
+  "alt": "A long, clean hospital corridor with doors on both sides.",
+  "altWide": "A long, clean hospital corridor with doors on both sides.",
+  "credit": "",
+  "creditTall": ""
+ }
+}

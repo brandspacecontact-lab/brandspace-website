@@ -1,0 +1,78 @@
+{
+ "slug": "ai-automation",
+ "name": "AI Automation",
+ "title": "AI Automation for Small Businesses | Brandspace",
+ "description": "Automate replies, follow-ups and routine work, with a person for what matters. AI automation and integration by Brandspace.",
+ "h1": "AI automation for the work that repeats",
+ "answer": "AI automation uses software for work that repeats, such as the first reply to an enquiry, an appointment reminder or a daily summary, and passes the rest to a person. Brandspace, a marketing agency in Kalyan, sets up AI automation for small businesses in India and worldwide, using the tools you already have where possible.",
+ "short": "First replies, reminders and follow-ups that no longer depend on memory.",
+ "included": [
+  {
+   "t": "A map of the work",
+   "d": "We write down what happens between the first enquiry and the final bill, and mark the steps that repeat."
+  },
+  {
+   "t": "First replies on WhatsApp",
+   "d": "Timings, location and common questions get an automatic answer, and the customer learns when a person will take over."
+  },
+  {
+   "t": "Follow-ups and reminders",
+   "d": "Messages about appointments, quotes and due services go to people who have agreed to receive them."
+  },
+  {
+   "t": "Tools joined together",
+   "d": "Website forms, ad leads, sheets and your customer list are connected, so there is less to copy by hand."
+  },
+  {
+   "t": "A way to a person",
+   "d": "Every automatic chat has a clear point where a human steps in."
+  },
+  {
+   "t": "Tests before real customers",
+   "d": "We try spelling mistakes, angry messages and odd questions first, and correct the replies."
+  }
+ ],
+ "good": "This suits a business that answers the same questions every day or loses enquiries because replies go out late. If you get only a few messages, or your process changes every week, wait. Good saved replies in the free WhatsApp Business app will do for now.",
+ "honest": "Automation will not bring customers by itself, and AI can give a wrong answer. We limit what it may say, and a person stays in charge of money, health questions and complaints.",
+ "faqs": [
+  {
+   "q": "Which tasks can a small business automate first?",
+   "a": "Start with work that comes up often and is the same each time. Good examples are the first reply on WhatsApp, appointment reminders, copying form details into a sheet, asking for a review after a visit, and a daily list of enquiries still waiting. Leave price talks, complaints and anything medical or legal with a person."
+  },
+  {
+   "q": "Can WhatsApp enquiries be answered automatically?",
+   "a": "Yes. The free WhatsApp Business app has greeting messages, away messages and quick replies. Fuller automation uses the WhatsApp Business Platform with a connected tool. Meta's policy asks for a clear way to reach a person, and for the customer's permission before a business starts a conversation. Plan both before you switch anything on."
+  },
+  {
+   "q": "When should a person take over from a chatbot?",
+   "a": "Straight away when someone asks for a person, is upset, has a payment problem, or mentions health or legal matters. A person should also step in once the chatbot has misunderstood twice. Show the human option early, and say when someone will answer. People forgive a short wait more easily than a chat they cannot get out of."
+  },
+  {
+   "q": "Will automation work with the tools I already use?",
+   "a": "Often, if the tool has an official connection, called an API, or works with a service that links apps. Google Sheets, email and many website forms can be joined this way. Old desktop software is harder, and may need a file export or a change of tool. Before the first talk, list what you use and which plan you are on."
+  },
+  {
+   "q": "What happens to my customers' data?",
+   "a": "That depends on the tools, so ask before you connect anything. Find out where the data is stored, who can see it, how long it is kept, and whether it is used to train AI models. Share only what the task needs, and explain it in your privacy policy. Keep medical and payment details out of chatbots."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/",
+   "text": "all services"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk to us"
+  },
+  {
+   "href": "/services/meta-ads/",
+   "text": "lead ads"
+  },
+  {
+   "href": "/industries/clinics/",
+   "text": "clinic enquiries"
+  }
+ ],
+ "cta": "Tell us which task you repeat most."
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "google-ads",
+ "name": "Google Ads",
+ "title": "Google Ads Management Services | Brandspace",
+ "description": "Search ads that reach people already looking for your service, with call and enquiry tracking. Google Ads help from Brandspace.",
+ "h1": "Google Ads management for people already searching",
+ "answer": "Google Ads management means choosing the searches you want to appear for, writing the ads, setting the budget and checking which clicks turn into calls. Brandspace runs search ads from Kalyan for local businesses and for companies across India and worldwide, and leads people to a page that answers what they typed.",
+ "short": "Search ads for people who are looking for your service now.",
+ "included": [
+  {
+   "t": "Searches chosen with care",
+   "d": "We pick the words a ready customer types and group them by service and area."
+  },
+  {
+   "t": "A list of exclusions",
+   "d": "Searches for jobs, courses and free advice are blocked, which keeps the budget for customers."
+  },
+  {
+   "t": "Ads that match the search",
+   "d": "The ad repeats what the person asked for, then says where you are and how to reach you."
+  },
+  {
+   "t": "A page to land on",
+   "d": "Each ad leads to a page about that one service, with your number and WhatsApp in view."
+  },
+  {
+   "t": "Call and enquiry tracking",
+   "d": "Calls, forms and WhatsApp taps are counted, so you learn which searches are worth paying for."
+  },
+  {
+   "t": "Budget and bid control",
+   "d": "Daily limits are agreed with you, and money moves towards the searches that bring enquiries."
+  }
+ ],
+ "good": "Google Ads suit services people look for at the moment they need them: an electrician for a power cut, a garage for a breakdown. They also fill the gap while SEO is still growing. If nobody searches for your product yet, use Meta ads to show it to them first.",
+ "honest": "Google runs an auction, and what your competitors bid changes what you pay. That is why we cannot fix the price of a click or promise a number of calls.",
+ "faqs": [
+  {
+   "q": "How soon can Google Ads bring calls?",
+   "a": "Google says most ads are reviewed within one business day, so ads can begin to show soon after the campaign is ready. Calls depend on how many people search for your service in your area, on your budget and on the page they reach. Treat the first few weeks as the time for learning which searches bring real enquiries."
+  },
+  {
+   "q": "What is the difference between Google Ads and Meta ads?",
+   "a": "Google search ads appear when someone types a need, such as car repair in Kalyan. Meta ads appear on Facebook and Instagram while people scroll, before they have asked for anything. Google suits urgent or planned services. Meta suits things people like to see first, such as food, interiors or a new place. Some businesses use both, for different jobs."
+  },
+  {
+   "q": "Which searches should my ads avoid paying for?",
+   "a": "Start with people who will never buy from you: those looking for jobs, salaries, training courses, free templates or do-it-yourself guides, and those in places you do not serve. Google calls the blocked words negative keywords. Then read the search terms report in your account. It shows what people typed before they clicked, and gives you new words to block."
+  },
+  {
+   "q": "How do I measure calls and enquiries from ads?",
+   "a": "Track calls from the ad and the website, forms sent, and taps on WhatsApp. Google Ads calls these conversions, and they should be set up before the campaign starts. Then ask whoever answers the phone to note which enquiries were genuine. Divide the money spent by the genuine ones. That figure tells you whether the ads are worth it."
+  },
+  {
+   "q": "Who owns the Google Ads account?",
+   "a": "The business should. Have the account opened with your own Google login and your own billing details, then give the agency access as a manager. The record of which searches and ads worked is valuable, and it should stay with you if you change agency. Ask Brandspace, or anyone else you are considering, to put this in writing before the work starts."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/",
+   "text": "all services"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk to us"
+  },
+  {
+   "href": "/services/meta-ads/",
+   "text": "Meta ads"
+  },
+  {
+   "href": "/services/web-development-seo/",
+   "text": "a landing page that converts"
+  },
+  {
+   "href": "/blog/digital-marketing-funnel-that-converts/",
+   "text": "marketing funnel"
+  }
+ ],
+ "cta": "Tell us which service you want calls for."
+}

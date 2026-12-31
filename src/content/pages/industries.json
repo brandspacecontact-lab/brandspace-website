@@ -1,0 +1,52 @@
+{
+ "title": "Digital Marketing by Industry | Brandspace",
+ "description": "Marketing for clinics, real estate, restaurants and cafes, garages and hospitals. See how customers search in your trade.",
+ "h1": "Digital marketing by industry",
+ "answer": "Brandspace, a marketing agency in Kalyan, focuses on five trades: clinics, real estate, restaurants and cafes, garages, and hospitals. People choose differently in each one, and some have their own advertising rules. The pages below explain what customers check, which services fit and what to avoid in your trade.",
+ "sections": [
+  {
+   "id": "first-checks",
+   "h2": "What customers check first in each trade",
+   "text": [
+    "These are the questions customers tend to ask before anything else.",
+    "Some people now ask an AI chat first. Our [GEO and AEO service](/services/geo-aeo/) helps those tools find correct facts about you."
+   ],
+   "list": [
+    {
+     "t": "Clinics",
+     "d": "Is the doctor available, qualified for this problem and close enough? See [marketing for clinics](/industries/clinics/)."
+    },
+    {
+     "t": "Real estate",
+     "d": "Where is it, what does it cost and is it registered with MahaRERA? See [marketing for real estate](/industries/real-estate/)."
+    },
+    {
+     "t": "Restaurants and cafes",
+     "d": "Does the food look good, and are they open now? See [marketing for restaurants and cafes](/industries/restaurants-cafes/)."
+    },
+    {
+     "t": "Garages",
+     "d": "Who is near me and will pick up the phone? See [marketing for garages](/industries/garages/)."
+    },
+    {
+     "t": "Hospitals",
+     "d": "Which department handles this, and which number do I call? See [marketing for hospitals](/industries/hospitals/)."
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Does marketing differ from one industry to another?",
+   "a": "Yes, because the moment of choice differs. A driver with a flat battery decides in minutes. A family buying a flat compares for months. A patient needs facts and privacy, and medical advertising has its own rules. The tools stay the same: website, Google profile, ads and social media. Their order, wording and pace change with the trade."
+  },
+  {
+   "q": "Which channel matters most for a local business?",
+   "a": "For most local businesses the Google Business Profile comes first, because it appears when someone nearby is already searching and it is free to create. A clear website comes second, since it answers what the profile cannot. Social media and ads follow once those two are correct. A cafe or boutique, which people choose by sight, may move Instagram higher."
+  },
+  {
+   "q": "Can you help if my industry is not listed?",
+   "a": "Yes. These five trades are where Brandspace focuses, and the same services also fit other businesses. Send a WhatsApp message to +91 94545 09113 with what you sell, which area you serve and how customers find you now. If your trade has its own advertising rules, as finance and law do, mention that at the start."
+  }
+ ]
+}

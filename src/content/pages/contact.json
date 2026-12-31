@@ -1,0 +1,82 @@
+{
+ "title": "Contact Brandspace | Call or WhatsApp +91 94545 09113",
+ "description": "Call or WhatsApp Brandspace on +91 94545 09113, or visit our Kalyan West office, Monday to Saturday, 10 am to 8 pm.",
+ "h1": "Talk to Brandspace",
+ "answer": "You can reach Brandspace by phone or WhatsApp on +91 94545 09113, or visit the office in Kalyan West, opposite the railway station. The office is open Monday to Saturday, 10 am to 8 pm, and closed on Sunday. If you prefer to write, use the form and say what you need help with.",
+ "details": {
+  "phone_label": "Phone and WhatsApp",
+  "phone": "+91 94545 09113",
+  "address_label": "Office",
+  "address": "1st Floor, Abha Building, Valipeer Rd, above Kotak Bank ATM, opp. Railway Stn, Bhanu Sagar Talkies, Bhanunagar Kalyan(West), Bhoiwada, Kalyan, Maharashtra 421301",
+  "hours_label": "Office visits",
+  "hours": "Monday to Saturday, 10 am to 8 pm. Sunday closed.",
+  "instagram_label": "Instagram",
+  "instagram": "@brandspaces.in",
+  "instagram_url": "https://www.instagram.com/brandspaces.in/"
+ },
+ "form": {
+  "h": "Write to us",
+  "p": "Five short fields. A few honest lines are enough.",
+  "labels": {
+   "name": "Your name",
+   "business": "Business name",
+   "phone": "Phone or WhatsApp",
+   "service": "What do you need help with?",
+   "message": "Your message"
+  },
+  "hints": {
+   "phone": "We will reply on this number.",
+   "message": "What is happening now, and what would you like instead?"
+  },
+  "options": [
+   "Web Development + SEO",
+   "Social Media Management",
+   "Meta Ads",
+   "Google Ads",
+   "Google Business Profile",
+   "Digital Branding",
+   "AI Automation",
+   "GEO and AEO",
+   "Not sure yet"
+  ],
+  "button": "Send my message",
+  "sending": "Sending",
+  "thanks_h": "Thank you. We have your message.",
+  "thanks": "Someone from Brandspace will reply on the number you gave. If you would like to add something, WhatsApp us on +91 94545 09113.",
+  "error": "Your message did not go through. Please try again, or send it on WhatsApp to +91 94545 09113.",
+  "field_errors": {
+   "name": "Please write your name.",
+   "phone": "Please check the phone number, with the country code if you are outside India.",
+   "message": "Please add a line about what you need."
+  },
+  "consent": "By sending this form, you agree that Brandspace may call or message you about your enquiry. See our [privacy policy](/privacy-policy/)."
+ },
+ "sections": [
+  {
+   "id": "visit",
+   "h2": "Visit the office",
+   "text": [
+    "We are on the first floor of Abha Building on Valipeer Road in Kalyan West, above the Kotak Bank ATM and opposite the railway station. Message before you come, so that the right person is there.",
+    "Working nearby? Read about our [services in Kalyan](/digital-marketing-agency-kalyan/)."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do I contact Brandspace?",
+   "a": "Call or send a WhatsApp message to Brandspace on +91 94545 09113. You can also use the form on this page, message @brandspaces.in on Instagram, or visit the Kalyan West office during opening hours. WhatsApp is handy for a first message, because you can send your website, your Google profile and a few photos in one place."
+  },
+  {
+   "q": "What are the office hours?",
+   "a": "The Brandspace office in Kalyan West is open for visits from Monday to Saturday, 10 am to 8 pm. It is closed on Sunday. You can send a WhatsApp message or the form at any hour. Before you travel, especially around a festival or public holiday, call +91 94545 09113 to check that someone will be there."
+  },
+  {
+   "q": "What should I send before the first conversation?",
+   "a": "Send your business name, your town, and links to your website, Google profile and social pages if you have them. Then add two lines: what you sell, and what is not working. If you have run ads before, say what you tried and what happened. Please do not send passwords. Brandspace does not need them to understand the problem."
+  },
+  {
+   "q": "What happens after I message you?",
+   "a": "A person at Brandspace reads it and replies on the number you gave. Expect questions about your customers, your area and what you have tried so far. We may look at your website and Google profile before we speak. Sending a message does not commit you to anything. If we are the wrong agency for the job, we will tell you."
+  }
+ ]
+}

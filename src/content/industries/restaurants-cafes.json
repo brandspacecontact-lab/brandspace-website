@@ -1,0 +1,88 @@
+{
+ "slug": "restaurants-cafes",
+ "name": "Restaurants and cafes",
+ "title": "Restaurant & Cafe Marketing Agency | Brandspace",
+ "description": "A fresh Google profile, reels, local ads and a menu website for restaurants and cafes. Restaurant marketing by Brandspace, Kalyan.",
+ "h1": "Marketing for restaurants and cafes",
+ "answer": "A restaurant marketing agency helps hungry people nearby find the place, see the food and decide to visit. Brandspace, a marketing agency in Kalyan, does restaurant and cafe marketing: an up-to-date Google profile, reels about the real menu, local ads and a simple menu website.",
+ "short": "Maps, reels and local ads for people deciding where to eat.",
+ "included": [
+  {
+   "t": "Google Maps listing",
+   "d": "Menu, timings, holiday hours, photos and replies kept current, so a person two streets away knows you are open.",
+   "link": "/services/google-business-profile/"
+  },
+  {
+   "t": "Reels and posts",
+   "d": "Short videos of the dishes, the kitchen and the room, planned around your menu and the week ahead.",
+   "link": "/services/social-media-management/"
+  },
+  {
+   "t": "Local ads",
+   "d": "Facebook and Instagram ads for a new menu, a weekday lunch or an event, shown only in the areas your guests come from.",
+   "link": "/services/meta-ads/"
+  },
+  {
+   "t": "Menu website",
+   "d": "A fast page with a readable menu, a map, a parking note and a button to call or book.",
+   "link": "/services/web-development-seo/"
+  }
+ ],
+ "problems": [
+  {
+   "t": "The menu online is old",
+   "d": "Google still shows a photo of last year's menu card. The guest expects the old price and the bill becomes an argument."
+  },
+  {
+   "t": "Posts stop after the opening",
+   "d": "The first month has a reel every day. Then service gets busy and the page goes quiet."
+  },
+  {
+   "t": "Delivery apps stand in between",
+   "d": "An order comes through an app and you may know very little about who placed it. Inviting that person back is hard."
+  }
+ ],
+ "good": "This works when the food and service are already steady and people simply do not know you are there. If reviews keep naming the same problem, such as slow service or cold food, fix that first, because more guests would only write it again.",
+ "honest": "Brandspace cannot promise full tables or a reel that takes off. Location, food, price and even the monsoon play a part, and steady posting takes months to show its effect.",
+ "faqs": [
+  {
+   "q": "How can a restaurant show up for \"near me\" searches?",
+   "a": "Work on the parts you control: an exact category such as 'South Indian restaurant', correct hours, a current menu, fresh photos, honest reviews and replies. Write your area and your dishes as text on your website too. Google says local results depend mainly on relevance, distance and prominence, and that nobody can pay for a better local position."
+  },
+  {
+   "q": "What should a cafe post on Instagram?",
+   "a": "Show what a visitor would ask about: what the coffee and food look like, where people sit, how to find the door, what is new this week and who makes it. One clear reel of a dish being finished says more than a poster with a quote. Add the area name and timings in the caption, because new visitors may know neither."
+  },
+  {
+   "q": "Do I need a website if I am on Swiggy and Zomato?",
+   "a": "A small outlet that only delivers can manage without one for a while. A restaurant that wants dine-in guests, party bookings or direct orders should have a page of its own, because there it controls the menu, the photos and the phone number. One fast page with menu, map, hours and a call button is enough to start."
+  },
+  {
+   "q": "How should a restaurant reply to a bad review?",
+   "a": "Reply calmly within a day or two. Thank the person, name the problem they mentioned, say what you will check and give a number to continue in private. Do not argue, reveal the guest's details or offer free food for a change of heart. Google prohibits incentives in exchange for posting, revising or removing a review."
+  },
+  {
+   "q": "How can I bring back first-time customers?",
+   "a": "Ask before they leave. A small card or QR code at billing can invite guests to follow your page or join your WhatsApp list, with their clear permission for messages. Then write only when there is something to come for, such as a new menu or a festival special. A couple of useful messages a month is plenty."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/social-media-management/",
+   "text": "reels and posts"
+  },
+  {
+   "href": "/services/google-business-profile/",
+   "text": "Maps listing"
+  },
+  {
+   "href": "/industries/",
+   "text": "all industries"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk about your business"
+  }
+ ],
+ "cta": "Tell us which tables stay empty."
+}

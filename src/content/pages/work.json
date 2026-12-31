@@ -1,0 +1,89 @@
+{
+ "title": "Our Work | Brandspace Client Projects",
+ "description": "Work with Casa De Grande, a boutique hotel, and Bar Code, a bar and restaurant: what each business is and what Brandspace did.",
+ "h1": "Work you can open and check",
+ "answer": "Brandspace has worked with Casa De Grande, a boutique hotel, and Bar Code, a bar and restaurant, both in Prayagraj. Each project here says what the business is and what Brandspace made for it. The websites are live, so you can open them and judge for yourself.",
+ "projects": [
+  {
+   "id": "casa-de-grande",
+   "name": "Casa De Grande",
+   "type": "Boutique hotel",
+   "place": "George Town, Prayagraj",
+   "year": "2026",
+   "services": [
+    "Web Development + SEO",
+    "Digital Branding"
+   ],
+   "line": "A hotel website that shows the place before it asks you to book.",
+   "brief": "Casa De Grande is a boutique hotel in George Town, Prayagraj, with tall arched windows, warm interiors and a banquet hall. On a booking site, a hotel like this becomes a price and a small picture. It needed a website of its own that showed the place and made it easy to book direct.",
+   "did": [
+    {
+     "t": "A story in scenes",
+     "d": "The page moves from the front of the hotel to the rooms, in the order a guest would see them."
+    },
+    {
+     "t": "Booking always in reach",
+     "d": "The Book Now button stays in view, beside plain details about each room."
+    },
+    {
+     "t": "Local search in Prayagraj",
+     "d": "The pages are written for people looking for a place to stay in the city."
+    }
+   ],
+   "url": "https://www.thecasahotel.in/"
+  },
+  {
+   "id": "bar-code",
+   "name": "Bar Code",
+   "type": "Bar and restaurant",
+   "place": "Civil Lines, Prayagraj",
+   "year": "2026",
+   "services": [
+    "Web Development + SEO",
+    "Social Media Management",
+    "Meta Ads"
+   ],
+   "line": "A black and gold website where you reserve a table on WhatsApp.",
+   "brief": "Bar Code is a bar, restaurant and party venue in Civil Lines, Prayagraj. People choose a night out by its mood, often on a phone and late in the evening. The website had to feel like the room itself while keeping the menu, the gallery and reservations easy to reach.",
+   "did": [
+    {
+     "t": "Mood before menu",
+     "d": "Low light, gold details and product photos set the tone as soon as the page opens."
+    },
+    {
+     "t": "Tables through WhatsApp",
+     "d": "The Reserve button opens a WhatsApp chat with the message already written."
+    },
+    {
+     "t": "Built for a phone",
+     "d": "Drinks, food, gallery and visit details each have their own section, laid out for a small screen."
+    }
+   ],
+   "url": "https://www.thebarcode.in/"
+  }
+ ],
+ "sections": [
+  {
+   "id": "yours",
+   "h2": "If your business looks like one of these",
+   "text": [
+    "A place that people choose by its mood needs what Bar Code needed. Read about [marketing for restaurants and cafes](/industries/restaurants-cafes/).",
+    "For anything else, start with [all services](/services/) or [talk to us](/contact/)."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Which businesses has Brandspace worked with?",
+   "a": "The two shown here are Casa De Grande, a boutique hotel in George Town, Prayagraj, and Bar Code, a bar and restaurant in Civil Lines, Prayagraj. Each project on this page links to the client's live website, so you can look at the work directly."
+  },
+  {
+   "q": "What did Brandspace do for each client?",
+   "a": "Brandspace built the website and did SEO for both. Casa De Grande also had digital branding. For Bar Code, the work included social media management and Meta Ads. The points under each project describe part of that work, mostly the website, which you can open."
+  },
+  {
+   "q": "Why are there no growth percentages here?",
+   "a": "Because we show a figure only when the client has confirmed it and we can say where it came from. A percentage alone can mislead: going from two bookings to four is a rise of 100 per cent. Until there are confirmed figures, look at the live websites. You can also ask any agency for the numbers behind its percentages."
+  }
+ ]
+}

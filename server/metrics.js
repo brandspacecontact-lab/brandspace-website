@@ -1,0 +1,13 @@
+// What the portal can show. sum = add the days, last = the newest value, avg = the middle over the days.
+export const CHANNELS = {
+  instagram: { name: 'Instagram', group: 'social', metrics: { views: ['Views', 'sum'], reach: ['People reached', 'sum'], engagement: ['Engagement', 'sum'], likes: ['Likes', 'sum'], comments: ['Comments', 'sum'], saves: ['Saves', 'sum'], shares: ['Shares', 'sum'], followers: ['Followers', 'last'] } },
+  youtube: { name: 'YouTube', group: 'social', metrics: { views: ['Views', 'sum'], likes: ['Likes', 'sum'], comments: ['Comments', 'sum'], watch: ['Minutes watched', 'sum'], followers: ['Subscribers', 'last'] } },
+  facebook: { name: 'Facebook', group: 'social', metrics: { views: ['Views', 'sum'], reach: ['People reached', 'sum'], engagement: ['Engagement', 'sum'], followers: ['Followers', 'last'] } },
+  website: { name: 'Website traffic', group: 'website', metrics: { users: ['Visitors', 'sum'], sessions: ['Visits', 'sum'], pageviews: ['Pages opened', 'sum'], enquiries: ['Enquiries', 'sum'], engaged: ['Engaged visits', 'avg', '%'] } },
+  speed: { name: 'Optimisation', group: 'website', metrics: { speed: ['Speed', 'last', '/100'], seo: ['SEO basics', 'last', '/100'], access: ['Easy to use', 'last', '/100'], practice: ['Good practice', 'last', '/100'] } },
+  search: { name: 'Google Search', group: 'website', metrics: { clicks: ['Clicks from Google', 'sum'], shown: ['Times shown', 'sum'], position: ['Average position', 'avg', '', 'down'] } },
+  google: { name: 'Google Business Profile', group: 'google', metrics: { calls: ['Calls', 'sum'], directions: ['Direction requests', 'sum'], website: ['Website clicks', 'sum'], maps: ['Seen on Maps', 'sum'], search: ['Seen on Search', 'sum'], messages: ['Messages', 'sum'], reviews: ['Reviews', 'last'], rating: ['Rating', 'last', '/5'] } },
+};
+export const isMetric = (c, m) => Object.hasOwn(CHANNELS, c) && Object.hasOwn(CHANNELS[c].metrics, m);
+// which connection feeds which channel
+export const KINDS = { ga4: { name: 'Google Analytics', feeds: 'website', ask: 'Property ID (numbers only)', by: 'google' }, gsc: { name: 'Google Search Console', feeds: 'search', ask: 'Property, for example sc-domain:example.com', by: 'google' }, gbp: { name: 'Google Business Profile', feeds: 'google', ask: 'Location ID (numbers only)', by: 'google' }, speed: { name: 'Website check (PageSpeed)', feeds: 'speed', ask: 'Website address', by: 'key' }, youtube: { name: 'YouTube', feeds: 'youtube', ask: 'Channel ID, starts with UC', by: 'key' }, instagram: { name: 'Instagram', feeds: 'instagram', ask: 'Instagram account ID (numbers only)', by: 'meta' }, facebook: { name: 'Facebook Page', feeds: 'facebook', ask: 'Page ID (numbers only)', by: 'meta' } };

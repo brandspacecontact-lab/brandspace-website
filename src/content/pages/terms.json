@@ -1,0 +1,86 @@
+{
+ "title": "Terms of Use | Brandspace",
+ "description": "The terms for using the Brandspace website and client portal: content, client accounts, results, outside links and the law that applies.",
+ "h1": "Terms of use",
+ "answer": "Last updated: 31 December 2026. These terms apply when you use the Brandspace website or the client portal. By using them, you accept the terms. If you do not agree with them, please do not use the site. Paid work for clients is covered by a separate written agreement.",
+ "sections": [
+  {
+   "id": "services",
+   "h2": "Our services",
+   "text": [
+    "This website describes what Brandspace does. It is general information and does not make an offer or a contract. Sending an enquiry does not commit you or us to anything.",
+    "If we work together, a written proposal or agreement will set out the scope, the timing, the fees and who is responsible for what. If that agreement and these terms differ, the agreement applies."
+   ]
+  },
+  {
+   "id": "portal",
+   "h2": "The client portal",
+   "text": [
+    "The portal is for Brandspace clients and the people they ask us to add. You sign in with your own Google account. Keep that account safe, do not share your access, and tell us if you think someone else has used it.",
+    "Plans and schedules in the portal show the work we intend to do. They can change, and the portal shows the current version. Do not try to reach another client's information, copy the software or interfere with how it runs."
+   ]
+  },
+  {
+   "id": "results-data",
+   "h2": "Results shown in the portal",
+   "text": [
+    "Figures in the portal come from the accounts a client connects, such as Google Analytics, Search Console, Google Business Profile, YouTube, Instagram and Facebook. Those companies measure in their own ways. Their figures can arrive late, change afterwards or differ from each other.",
+    "The portal uses YouTube API Services to show YouTube results. By using that part of the portal, you agree to be bound by the YouTube Terms of Service: https://www.youtube.com/t/terms"
+   ]
+  },
+  {
+   "id": "content",
+   "h2": "Content and ownership",
+   "text": [
+    "Unless we say otherwise, the design, text, graphics and code of this website belong to Brandspace. You are welcome to share links to any public page. Please ask before you copy or reuse the content.",
+    "Client names, logos and website images belong to their owners. We show them to describe our work. Who owns the work we make for a client is set out in that client's agreement."
+   ]
+  },
+  {
+   "id": "no-promises",
+   "h2": "Client work and results",
+   "text": [
+    "The projects on this site describe past work. Results differ from one business to another and depend on things we do not control, such as search engines, social platforms, competitors and demand. Nothing on this site is a promise of a ranking, a number of enquiries or a sale."
+   ]
+  },
+  {
+   "id": "articles",
+   "h2": "Guides and articles",
+   "text": [
+    "Our guides are general information. They are not legal, medical or financial advice, and rules in these fields change. Check with a qualified professional before you act on them in your own business."
+   ]
+  },
+  {
+   "id": "links",
+   "h2": "Links to other websites",
+   "text": [
+    "We link to websites we do not run, including our clients' websites, WhatsApp and Instagram. Their owners are responsible for what is on them and for how they treat your information."
+   ]
+  },
+  {
+   "id": "liability",
+   "h2": "Our responsibility",
+   "text": [
+    "We work to keep this website accurate and available, and we provide it as it is. As far as the law allows, Brandspace is not liable for loss that comes from using the website or from being unable to use it. Nothing here removes a right that the law does not let us limit."
+   ]
+  },
+  {
+   "id": "law",
+   "h2": "Law and changes",
+   "text": [
+    "The laws of India apply to these terms. We may update them, and the date at the top shows the latest version."
+   ]
+  },
+  {
+   "id": "contact",
+   "h2": "Contact",
+   "text": [
+    "Brandspace",
+    "1st Floor, Abha Building, Valipeer Rd, above Kotak Bank ATM, opp. Railway Stn, Bhanu Sagar Talkies, Bhanunagar Kalyan(West), Bhoiwada, Kalyan, Maharashtra 421301",
+    "Phone and WhatsApp: +91 94545 09113",
+    "Our [privacy policy](/privacy-policy/) explains how we handle personal information."
+   ]
+  }
+ ],
+ "faqs": []
+}

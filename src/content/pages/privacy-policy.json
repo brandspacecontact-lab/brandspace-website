@@ -1,0 +1,119 @@
+{
+ "title": "Privacy Policy | Brandspace",
+ "description": "What Brandspace collects through this website and the client portal, why we collect it, who handles it, and how to ask for a copy or deletion.",
+ "h1": "Privacy policy",
+ "answer": "Last updated: 31 December 2026. This policy explains what Brandspace collects through this website and the client portal, why, who else handles it, and how you can ask for a copy or have it deleted. We collect what we need to answer you and do the work. We do not sell personal information.",
+ "sections": [
+  {
+   "id": "who",
+   "h2": "Who we are",
+   "text": [
+    "Brandspace is a marketing agency in Kalyan, Maharashtra, India. In this policy, \"we\" means Brandspace. Our address and phone number are at the end of this page."
+   ]
+  },
+  {
+   "id": "enquiries",
+   "h2": "When you send an enquiry",
+   "text": [
+    "The form asks for your name, business name, phone or WhatsApp number, the service you need help with, and your message. We use these details to reply, to understand what you need and to prepare a proposal if you ask for one.",
+    "If you call us or message us on WhatsApp or Instagram, we receive your number or account name and whatever you choose to tell us. Those companies also handle your message under their own privacy policies.",
+    "We do not use enquiry details for unrelated marketing unless you agree to it."
+   ]
+  },
+  {
+   "id": "portal",
+   "h2": "When you sign in to the client portal",
+   "text": [
+    "The portal is for our clients, and you sign in with a Google account. Google then sends us your name, email address, profile picture and Google account ID. We use them only to sign you in and open the right client account.",
+    "Signing in does not give us access to your Gmail, Google Drive or contacts, and we never see your Google password.",
+    "The portal also holds the information we need to run your work: your plan and services, goals and strategy, monthly plan, weekly schedule, daily tasks and past work."
+   ]
+  },
+  {
+   "id": "accounts",
+   "h2": "When a client connects an account",
+   "text": [
+    "A client can choose to connect accounts so that results appear in the portal. We then read results data, such as views, visits, clicks, calls and engagement, from the accounts that client connects:"
+   ],
+   "list": [
+    {
+     "t": "Google",
+     "d": "Google Analytics, Google Search Console, Google Business Profile and YouTube."
+    },
+    {
+     "t": "Meta",
+     "d": "Instagram and Facebook."
+    }
+   ]
+  },
+  {
+   "id": "accounts-use",
+   "h2": "How we use connected results",
+   "text": [
+    "We use this data for two things only: to show it to that client, and to do the work we have agreed with that client. We do not show one client's data to another.",
+    "YouTube results reach us through YouTube API Services. Google's privacy policy also applies to them: https://policies.google.com/privacy",
+    "You can disconnect an account at any time by asking us. You can also remove our access to Google data yourself at https://myaccount.google.com/permissions and to Meta data in your Facebook or Instagram settings.",
+    "When an account is disconnected, we stop reading new data from it. You can also ask us to delete the results we already hold."
+   ]
+  },
+  {
+   "id": "google-data",
+   "h2": "Google user data",
+   "text": [
+    "Brandspace's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. The policy is at https://developers.google.com/terms/api-services-user-data-policy",
+    "This means we use Google user data only to show a client its own results in the portal and to do the work agreed with that client. We do not sell it, use it to show or target ads, or pass it to data brokers. People at Brandspace look at it only to do the work the client has agreed to, to keep the service secure, or when the law requires it."
+   ]
+  },
+  {
+   "id": "cookies",
+   "h2": "Cookies",
+   "text": [
+    "When you sign in to the portal, we set a login cookie. It is strictly necessary, because it keeps you signed in. We use no advertising cookies.",
+    "If we add other cookies later, we will update this page first and ask for your consent where the law requires it."
+   ]
+  },
+  {
+   "id": "sharing",
+   "h2": "Who else handles your information",
+   "text": [
+    "This website and its database are hosted by Cloudflare. To deliver and protect the site, Cloudflare also processes technical details such as your IP address and browser type. It has servers in many countries, so your information may be handled outside India.",
+    "We use AI tools in some of our work, and a person checks the result before anything goes public.",
+    "We share information with service providers only as far as they need it to do their job, and with authorities when the law requires it. We do not sell personal information to anyone."
+   ]
+  },
+  {
+   "id": "keeping",
+   "h2": "How long we keep it and how we protect it",
+   "text": [
+    "We keep enquiries for as long as we need them to answer you and to keep ordinary business records. We keep portal and results data while you are a client, and afterwards only as long as we need it for records or the law requires.",
+    "The site uses an encrypted connection, and each client's portal needs a sign-in. No system is completely safe. If something goes wrong with your information, we will tell you and take the steps the law asks for."
+   ]
+  },
+  {
+   "id": "choices",
+   "h2": "Your choices",
+   "text": [
+    "You can ask us for a copy of the personal information we hold about you. You can ask us to correct it or delete it, and you can withdraw your consent or tell us to stop contacting you.",
+    "Call or WhatsApp +91 94545 09113, or write to the address below. We may ask you to confirm who you are first, so that we do not give your information to someone else. If the law requires us to keep something, we will tell you what and why."
+   ]
+  },
+  {
+   "id": "changes",
+   "h2": "Changes to this policy",
+   "text": [
+    "When this policy changes, we will change the date at the top. If we want to use your information in a new way, we will tell you first and ask for your consent where the law requires it."
+   ]
+  },
+  {
+   "id": "contact",
+   "h2": "Contact",
+   "text": [
+    "Brandspace",
+    "1st Floor, Abha Building, Valipeer Rd, above Kotak Bank ATM, opp. Railway Stn, Bhanu Sagar Talkies, Bhanunagar Kalyan(West), Bhoiwada, Kalyan, Maharashtra 421301",
+    "Phone and WhatsApp: +91 94545 09113",
+    "Our [terms of use](/terms/) are on a separate page."
+   ]
+  }
+ ],
+ "faqs": []
+}

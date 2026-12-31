@@ -1,0 +1,90 @@
+{
+ "slug": "real-estate",
+ "name": "Real estate",
+ "title": "Real Estate Digital Marketing Agency | Brandspace",
+ "description": "Websites, ads and social media for developers and agents, made with MahaRERA advertising rules in mind. Brandspace, Kalyan.",
+ "h1": "Real estate digital marketing for developers and agents",
+ "answer": "Real estate digital marketing reaches buyers who fit a project's location, size and budget, and gives them enough facts to plan a site visit. Brandspace, a marketing agency in Kalyan, handles project websites, Google Ads, Meta ads and social media for developers and agents, with MahaRERA advertising rules in mind.",
+ "short": "Project sites, ads and social content with MahaRERA rules in mind.",
+ "included": [
+  {
+   "t": "Project website",
+   "d": "Configurations, carpet area, floor plans, location and MahaRERA details on one page that opens quickly on a phone.",
+   "link": "/services/web-development-seo/"
+  },
+  {
+   "t": "Google search ads",
+   "d": "Ads for people already searching by area, budget or flat size, with searches for jobs and rentals filtered out.",
+   "link": "/services/google-ads/"
+  },
+  {
+   "t": "Facebook and Instagram ads",
+   "d": "Project ads shown where your buyers live and work, with a link to a form or WhatsApp chat that asks about budget and timeline.",
+   "link": "/services/meta-ads/"
+  },
+  {
+   "t": "Site progress content",
+   "d": "Reels and posts of the real site, the sample flat and the neighbourhood, so buyers can see what stands there today.",
+   "link": "/services/social-media-management/"
+  }
+ ],
+ "problems": [
+  {
+   "t": "Leads that never pick up",
+   "d": "The form asked only for a name and number. Nobody knows the buyer's budget, preferred area or reason for enquiring."
+  },
+  {
+   "t": "Slow call-backs",
+   "d": "An enquiry made on Sunday evening reaches the sales desk on Monday afternoon. The buyer may have visited another project by then."
+  },
+  {
+   "t": "Ads that miss the display rules",
+   "d": "A brochure design is resized for Instagram, and the MahaRERA number shrinks until nobody can read it."
+  }
+ ],
+ "good": "Digital ads suit a registered project with real photos, a clear price band and someone free to call back the same day. If the project still needs its MahaRERA registration, wait, because the Real Estate (Regulation and Development) Act, 2016 bars advertising before that.",
+ "honest": "Brandspace cannot promise bookings or site visits. Price, location and your sales team's follow-up decide a large part of the result.",
+ "faqs": [
+  {
+   "q": "What must a MahaRERA project advertisement show?",
+   "a": "MahaRERA Order 46C/2025, dated 8 April 2025, asks for the project registration number, the MahaRERA website address and a scannable QR code in the top right part of the advertisement. The number and address must be at least as large as the largest contact details, according to a summary by law firm Desai & Diwanji. Check the current order on MahaRERA's website before you publish."
+  },
+  {
+   "q": "Why are property leads often low quality?",
+   "a": "Often the ad left out something that matters. If it hides the price band, area or possession date, people enquire only to find out and then stop replying. A form that fills itself in with one tap also collects curious people. Ask two questions, such as budget and buying timeline, and call back while the project is fresh in the buyer's mind."
+  },
+  {
+   "q": "Which works better for site visits, Google Ads or Meta ads?",
+   "a": "Google Ads reaches people already searching for a flat in your area, so those enquiries tend to be closer to a visit. Meta ads introduce the project to people who fit the area and budget but were not searching that day. A new project may need both. Compare them on visits completed, because a cheap lead that never visits still costs your sales team time."
+  },
+  {
+   "q": "What should a project landing page include?",
+   "a": "Put the MahaRERA registration number, QR code and website address at the top right. Then show the location on a map, configurations with carpet area, a price or price band, floor plans, the possession date given to MahaRERA and current site photos. Label every artist's impression. Finish with a phone number, a WhatsApp button and a short site visit form."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/meta-ads/",
+   "text": "property lead ads"
+  },
+  {
+   "href": "/services/google-ads/",
+   "text": "project search ads"
+  },
+  {
+   "href": "/industries/",
+   "text": "all industries"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk about your business"
+  }
+ ],
+ "cta": "Tell us about the project you are selling.",
+ "sources": [
+  {
+   "t": "Desai & Diwanji: MahaRERA rules for real estate advertising",
+   "u": "https://desaidiwanji.com/insights/articles/transparency-first-maharera-enforces-stricter-rules-for-real-estate-advertising"
+  }
+ ]
+}

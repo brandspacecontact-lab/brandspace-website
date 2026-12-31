@@ -1,0 +1,96 @@
+{
+ "slug": "web-development-seo",
+ "name": "Web Development + SEO",
+ "title": "Website Development & SEO Services | Brandspace",
+ "description": "Fast, clear business websites built for Google and AI search. Brandspace in Kalyan does website development and SEO for India and worldwide.",
+ "h1": "Website development and SEO, built as one",
+ "answer": "Website development and SEO means building a site that opens fast on a phone, says plainly what you do, and is easy for Google to read. Brandspace, a marketing agency in Kalyan, does website development and SEO for businesses in India and worldwide, from planning the pages to improving how they appear in search.",
+ "short": "A fast website that Google can read and customers can use.",
+ "included": [
+  {
+   "t": "Pages planned from searches",
+   "d": "We list what your customers look for, then give each important question or service its own page."
+  },
+  {
+   "t": "Words that explain you",
+   "d": "What you do, where you do it and how to reach you, written the way your customers talk."
+  },
+  {
+   "t": "Speed on real phones",
+   "d": "Light pages and right-sized pictures, so the site opens on ordinary mobile data."
+  },
+  {
+   "t": "Technical SEO set-up",
+   "d": "Titles, page structure, sitemap and schema, which is code that states the facts about your business for search engines."
+  },
+  {
+   "t": "Local search details",
+   "d": "Your services and areas are written out in full and kept the same as on your Google profile."
+  },
+  {
+   "t": "SEO after launch",
+   "d": "Google Search Console shows which searches bring people in. We use it to improve old pages and decide on new ones."
+  }
+ ],
+ "good": "This is for you if you have no website, or if yours is slow, out of date or awkward on a phone. It suits any business whose customers search for a service before they buy. If you need enquiries sooner than SEO can bring them, run [Google Ads](/services/google-ads/) while the pages build up.",
+ "honest": "We cannot promise a position on Google or a date for reaching it. Google decides the ranking, and its own guide says some changes take several months to show.",
+ "faqs": [
+  {
+   "q": "How long does SEO take to show results?",
+   "a": "Plan in months. Google's own SEO guide says some changes show within hours and others take several months. A new website in a crowded trade usually needs longer than an old one with a good name. Brandspace looks for early signs first, such as pages appearing in Google for the right searches, and then for calls and enquiries."
+  },
+  {
+   "q": "Can any company guarantee first place on Google?",
+   "a": "No. Google says that no one can guarantee it, and warns against companies that claim a special relationship with Google. Results also change with the person's location and the exact words they type. An SEO company can show you the work it did, the reason for it, and what changed in Google Search Console afterwards."
+  },
+  {
+   "q": "Will my rankings drop if I redesign my website?",
+   "a": "They can move for a while. Google warns that rankings may go up and down while it reads a changed site again. Lasting drops often come from old addresses removed without a redirect, or useful text that was deleted. Before a redesign, list the pages that bring visitors, keep their content, and redirect every old address to the closest new page."
+  },
+  {
+   "q": "Why does website speed matter for enquiries?",
+   "a": "Someone on mobile data will not wait long for a page. They go back to Google and tap the next business. Google's ranking systems also take page experience into account, and loading speed is part of it. Test your own site on a phone with the Wi-Fi off, and count the seconds before you can tap the Call button."
+  },
+  {
+   "q": "Who owns the website and domain after it is built?",
+   "a": "You should. Whichever agency builds the site, have the domain registered in your name and with your email address. The agreement should say who owns the design, the text and the code. Keep the logins for the domain, the hosting and Google Search Console yourself, so you can take the website with you if you change agency."
+  },
+  {
+   "q": "How much does a business website cost in Kalyan?",
+   "a": "The cost depends on the number of pages, who writes the words and takes the photos, any booking or payment features, and the SEO work after launch. Domain and third-party tool charges may be separate. Brandspace, a marketing agency in Kalyan, does not publish prices here, so ask for a written quote."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/",
+   "text": "all services"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk to us"
+  },
+  {
+   "href": "/services/geo-aeo/",
+   "text": "AI search visibility"
+  },
+  {
+   "href": "/services/google-business-profile/",
+   "text": "Google Maps profile"
+  },
+  {
+   "href": "/blog/local-seo-guide-for-small-businesses/",
+   "text": "local SEO playbook"
+  },
+  {
+   "href": "/blog/why-your-website-loses-customers-in-3-seconds/",
+   "text": "why slow sites lose customers"
+  }
+ ],
+ "cta": "Send us your website address on WhatsApp.",
+ "sources": [
+  {
+   "t": "Google Search Central: SEO starter guide",
+   "u": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+  }
+ ]
+}

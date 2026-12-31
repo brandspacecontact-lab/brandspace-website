@@ -1,0 +1,146 @@
+{
+ "slug": "local-seo-guide-for-small-businesses",
+ "title": "Local SEO for Small Businesses: A Practical Playbook",
+ "description": "How to list the searches your customers use, build the right pages, earn local trust and measure it, with a plan for this week.",
+ "h1": "Local SEO for small businesses: a practical playbook",
+ "category": "Local SEO",
+ "author": "Brandspace",
+ "date": "2026-08-04",
+ "modified": "2026-12-31",
+ "answer": "Local SEO helps people near you find your business on Google Search and Maps. List the searches your customers use, give each main service its own page, keep your Google Business Profile accurate, collect honest reviews and get mentioned by other local sites. Check calls and clicks monthly, because results build slowly.",
+ "body": [
+  {
+   "p": "Most customers of a Kalyan shop live or work a few kilometres away. Local SEO is the work of being easy to find and easy to trust for those people. Two people can do much of it between customers."
+  },
+  {
+   "h2": "Which words do your customers search for?"
+  },
+  {
+   "p": "Ask the person who answers your phone. Customers rarely use trade words. They say 'fridge not cooling' while the website says 'refrigeration solutions'."
+  },
+  {
+   "p": "Write twenty phrases in four groups:"
+  },
+  {
+   "ul": [
+    "Service and place: 'modular kitchen Kalyan West', 'banquet hall near Birla College'.",
+    "Service and 'near me': 'car wash near me'.",
+    "A problem: 'washing machine leaking from below'.",
+    "A check before buying: 'passport photo price', 'gym timings Khadakpada'."
+   ]
+  },
+  {
+   "p": "Type each one into Google on a phone. Read the suggestions that drop down and the related questions lower on the page. This research is free."
+  },
+  {
+   "h2": "Does every service need its own page?"
+  },
+  {
+   "p": "Every service that people search for separately does. A single page listing twelve services in bullets gives Google little to match with a search for any one of them. A useful service page has:"
+  },
+  {
+   "ul": [
+    "the service and area in the title, the main heading and the first lines, written naturally",
+    "what is included, who it is for and how long it takes",
+    "the price, a range or what it depends on",
+    "answers to the questions customers ask on the phone",
+    "photos of your own work",
+    "one clear action: call, WhatsApp or visit"
+   ]
+  },
+  {
+   "p": "Do not copy that page for every suburb with only the name changed. Write a page for Dombivli when you have something true to say about your work in Dombivli."
+  },
+  {
+   "h2": "What technical basics should you check?"
+  },
+  {
+   "p": "Send this list to whoever looks after your website and ask for a yes or no against each line:"
+  },
+  {
+   "ul": [
+    "Pages open quickly on mobile data. See [why your website loses customers in 3 seconds](/blog/why-your-website-loses-customers-in-3-seconds/).",
+    "Each page has its own title and description.",
+    "Each page has one main heading, with smaller headings in order.",
+    "Web addresses are readable, such as /services/modular-kitchen/.",
+    "Pictures have a short description of what they show.",
+    "Google Search Console is connected and the sitemap is submitted.",
+    "LocalBusiness structured data repeats your real name, address, phone and hours. Google's documentation makes the name and address compulsory."
+   ]
+  },
+  {
+   "h2": "How does your Google profile fit in?"
+  },
+  {
+   "p": "In a local search, the map results often appear above ordinary website links. Google names relevance, distance and prominence as the main factors for those results. Keep the same name, address, phone and hours on the profile and the website. Our [Google Business Profile checklist](/blog/google-business-profile-optimization-checklist/) takes you through it."
+  },
+  {
+   "h2": "How do you earn trust in your own town?"
+  },
+  {
+   "ul": [
+    "Ask real customers for Google reviews and reply to them. Give nothing in return, since Google prohibits incentives.",
+    "List your business correctly on Justdial, Sulekha or IndiaMART if your customers use them.",
+    "Get mentioned by people you already work with: a supplier, a housing society newsletter, a school event you sponsored, the local traders' association.",
+    "Write one useful local page, such as monsoon car care for people who drive on Kalyan-Shil Road, or a list of documents needed to book a hall."
+   ]
+  },
+  {
+   "p": "Turn down anyone selling hundreds of links for a fixed price. Google's spam policies name buying links for ranking as a violation, and undoing the damage takes time."
+  },
+  {
+   "h2": "What is a realistic timeline?"
+  },
+  {
+   "p": "Google's SEO Starter Guide says some changes take effect in a few hours and others take several months. It suggests waiting a few weeks before you judge a change. A corrected phone number helps from the first day. New pages, reviews and local mentions need patience."
+  },
+  {
+   "h2": "What should you measure?"
+  },
+  {
+   "ul": [
+    "Clicks and impressions for your service searches, from Search Console.",
+    "Calls, direction requests and website clicks, from your Google profile.",
+    "Enquiries and sales that began with a search. Your front desk can note the source next to each new name."
+   ]
+  },
+  {
+   "p": "Check once a month. Positions change from day to day and from one street to the next, so a single search on your own phone proves little."
+  },
+  {
+   "h2": "What can you do this week?"
+  },
+  {
+   "ol": [
+    "Monday: write twenty customer searches.",
+    "Tuesday: mark which of them have a page on your site.",
+    "Wednesday: correct the categories, services and hours on your Google profile.",
+    "Thursday: send your review link to three recent customers.",
+    "Friday: draft the most important missing page.",
+    "Saturday: submit your sitemap in Search Console."
+   ]
+  },
+  {
+   "p": "If you would rather hand it over, our [website development and SEO service](/services/web-development-seo/) covers the pages, the structure and the technical fixes. AI chats read many of the same facts, and our [GEO and AEO service](/services/geo-aeo/) looks after that side."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Can I do local SEO myself?",
+   "a": "Yes, much of it. An owner can correct the Google profile, ask for reviews, write honest service pages and take photos. You may want help with site speed, structured data or a website that is hard to edit. Start with the free parts and pay only for what is blocking you."
+  },
+  {
+   "q": "Do I need a blog for local SEO?",
+   "a": "No. Service pages, a correct Google profile and reviews come first. A blog helps when customers keep asking the same questions before they buy, because each answer can become an article. Start with two useful articles and keep them up to date."
+  },
+  {
+   "q": "Should I create a page for every area I serve?",
+   "a": "Only where you can write something specific, such as work done there, travel time, local timings or a nearby landmark. Google's spam policies warn against pages made for many cities or areas that all send visitors to the same place. One strong page that names the areas you serve is a safer start."
+  }
+ ],
+ "related": [
+  "google-business-profile-optimization-checklist",
+  "why-your-website-loses-customers-in-3-seconds"
+ ],
+ "service": "/services/web-development-seo/"
+}

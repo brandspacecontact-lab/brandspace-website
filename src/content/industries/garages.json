@@ -1,0 +1,84 @@
+{
+ "slug": "garages",
+ "name": "Garages",
+ "title": "Digital Marketing for Garages & Car Service | Brandspace",
+ "description": "Help drivers nearby find your garage, call and book. Google profile, website and ads for service centres, by Brandspace.",
+ "h1": "Digital marketing for garages and car service",
+ "answer": "Digital marketing for car garages means being easy to find and easy to book when a driver nearby needs a service or has a breakdown. Brandspace, a marketing agency in Kalyan, provides digital marketing for garages and car service centres through Google profiles, booking websites, search ads and service reminders.",
+ "short": "Help nearby drivers find, call and book your garage.",
+ "included": [
+  {
+   "t": "Garage Google profile",
+   "d": "Services, hours, workshop photos and a pin on the right gate, so a driver can call or navigate straight from Maps.",
+   "link": "/services/google-business-profile/"
+  },
+  {
+   "t": "Website with booking",
+   "d": "A page for each job, such as AC repair, denting and painting or periodic service, with a booking form or WhatsApp button.",
+   "link": "/services/web-development-seo/"
+  },
+  {
+   "t": "Search ads with calling",
+   "d": "Google ads with a call button, shown to drivers who are looking for help close to you.",
+   "link": "/services/google-ads/"
+  },
+  {
+   "t": "Service reminders",
+   "d": "WhatsApp reminders based on the last service date, sent only to customers who agreed to receive them.",
+   "link": "/services/ai-automation/"
+  }
+ ],
+ "problems": [
+  {
+   "t": "The phone is the only booking desk",
+   "d": "The person who should answer is under a car. Missed calls are returned in the evening, and some drivers have gone elsewhere by then."
+  },
+  {
+   "t": "Drivers fear a surprise bill",
+   "d": "People cannot judge a repair, so they worry about the cost. A page that explains how your estimates work answers that before the call."
+  },
+  {
+   "t": "Nobody remembers the next service",
+   "d": "The job card goes into a drawer, and the customer waits until the car makes a noise."
+  }
+ ],
+ "good": "This suits a garage with steady work, a phone that gets answered and room for more cars. If the workshop is already full for weeks, put a booking system and reminders in place before you pay for ads.",
+ "honest": "Brandspace cannot promise a fixed number of bookings. Distance matters a lot in this trade, and no agency can move your garage closer to the driver.",
+ "faqs": [
+  {
+   "q": "How do drivers search for a garage when something breaks?",
+   "a": "They search from the roadside, on a phone, in plain words: 'car mechanic near me', 'puncture shop open now', 'battery jump start Kalyan'. Distance, hours and the call button matter first. So the phone number, opening hours and emergency services on your Google profile do more at that moment than a long website."
+  },
+  {
+   "q": "How can a garage get more service bookings?",
+   "a": "Let people ask for a slot at any hour. Offer a short form or WhatsApp button that takes the car model, the problem and a preferred day, then confirm the slot yourself. List each service on your site and your Google profile, with a rough idea of how long the car will stay. When a job ends, offer to book the next one."
+  },
+  {
+   "q": "Are ads worth it for a small garage?",
+   "a": "They can be, if you run them for jobs with a healthy margin and only in the area drivers will come from. Start with search ads that carry your phone number, and run them during working hours, when someone can pick up. Count the calls that became jobs and compare that income with the ad spend. If nobody can answer the phone, hold the ads."
+  },
+  {
+   "q": "How can a garage remind customers about the next service?",
+   "a": "Write the service date, kilometres and phone number on every job card, and ask the customer if WhatsApp reminders are fine. A simple sheet can do the job at first, and an automated message can take over later. Send one reminder before the due date with the car model, what is due and a way to pick a slot."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/google-business-profile/",
+   "text": "garage on Google Maps"
+  },
+  {
+   "href": "/services/google-ads/",
+   "text": "search ads with a call button"
+  },
+  {
+   "href": "/industries/",
+   "text": "all industries"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk about your business"
+  }
+ ],
+ "cta": "Tell us which jobs you want more of."
+}

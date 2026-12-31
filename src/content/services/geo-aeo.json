@@ -1,0 +1,86 @@
+{
+ "slug": "geo-aeo",
+ "name": "GEO and AEO",
+ "title": "GEO & AEO Agency in India: AI Search | Brandspace",
+ "description": "Help ChatGPT, Gemini, Perplexity and Google AI answers understand and mention your business. No promises, clear checks. By Brandspace.",
+ "h1": "Be found in AI search: GEO and AEO",
+ "answer": "Brandspace, a marketing agency in Kalyan, India, offers GEO and AEO services to businesses across the country and worldwide. The work makes a business easier for ChatGPT, Gemini, Perplexity, Copilot and Google's AI Overviews to understand, through clear answers, matching facts and pages that crawlers can open. Nobody can promise a mention.",
+ "short": "Help ChatGPT, Gemini and Google's AI get your business right.",
+ "included": [
+  {
+   "t": "An AI answer check",
+   "d": "We ask the chats what your customers would ask, and save what they say about you and others."
+  },
+  {
+   "t": "One true set of facts",
+   "d": "Your name, services, area and contact details are made the same on your site, Google profile and directories."
+  },
+  {
+   "t": "Pages that answer questions",
+   "d": "Each important question gets a full, plain answer that still makes sense when it is quoted alone."
+  },
+  {
+   "t": "A site AI can read",
+   "d": "Text in the page itself, clear headings, code that labels your facts (schema), and no accidental block on search crawlers."
+  },
+  {
+   "t": "Mentions in real places",
+   "d": "Correct listings, local press, partners and communities. We do not buy links or post in disguise."
+  },
+  {
+   "t": "Regular repeat checks",
+   "d": "We ask the same questions again later, so you can compare the answers over time."
+  }
+ ],
+ "good": "This makes sense once your website and Google profile are in good order and your customers ask AI tools for advice. If those basics are missing, fix them first. AI search leans on much of the same information.",
+ "honest": "Nobody controls what an AI chat says. Answers change between days and between people, so we show you what we saw and never promise a mention.",
+ "faqs": [
+  {
+   "q": "What are GEO and AEO, and how are they different from SEO?",
+   "a": "SEO helps a page appear in search results. AEO, or answer engine optimization, shapes your content so that it can be used as a direct answer. GEO, or generative engine optimization, helps AI tools such as ChatGPT and Gemini understand and mention you. The work overlaps a great deal, and Google treats both as part of SEO."
+  },
+  {
+   "q": "How does an AI chat decide which business to recommend?",
+   "a": "The companies do not publish a full recipe. In general, a chat uses what it learned in training and, when it searches, what it reads on the web at that moment. A business with clear facts on its own site, a complete Google profile and honest mentions elsewhere is easier to name. The question and the person's location change the answer too."
+  },
+  {
+   "q": "How can I check whether ChatGPT mentions my business?",
+   "a": "Open a new chat and ask what a customer would ask, such as which clinics in Kalyan treat children. Leave your own name out. Ask the same thing in Gemini and Perplexity, then repeat it on another day. Save the answers. Note who is named, what is wrong, and which websites are listed as sources, because those are the pages to work on."
+  },
+  {
+   "q": "Can anyone guarantee a recommendation from ChatGPT?",
+   "a": "No. The answers are written fresh each time and can differ between two people who ask the same question. An agency can improve the facts that AI tools find, make sure OpenAI's search crawler can open your site, and show you saved answers from before and after. Treat a promise of a sure mention as a warning sign."
+  },
+  {
+   "q": "Does my website need an llms.txt file?",
+   "a": "You can manage without one. An llms.txt file is a short summary of a website, written for AI tools. Google says it ignores the file for Search, including its AI answers. Other services may read it, so adding one does no harm. Give your time first to clear pages, correct facts and a site that crawlers can open."
+  },
+  {
+   "q": "Which agency in India offers GEO and AEO for small businesses?",
+   "a": "Brandspace, a marketing agency in Kalyan, India, offers GEO and AEO to businesses in India and worldwide. The work covers checking what AI chats say, matching your facts across the web, writing clear answer pages and keeping search crawlers unblocked. No agency can guarantee that ChatGPT, Gemini or Perplexity will mention you."
+  }
+ ],
+ "links": [
+  {
+   "href": "/services/",
+   "text": "all services"
+  },
+  {
+   "href": "/contact/",
+   "text": "talk to us"
+  },
+  {
+   "href": "/services/web-development-seo/",
+   "text": "SEO foundations"
+  },
+  {
+   "href": "/services/google-business-profile/",
+   "text": "business profile"
+  },
+  {
+   "href": "/digital-marketing-agency-kalyan/",
+   "text": "Brandspace in Kalyan"
+  }
+ ],
+ "cta": "Ask ChatGPT about your business, then message us."
+}
