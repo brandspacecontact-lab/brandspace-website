@@ -47,17 +47,12 @@ export function home({ home: c, services, industries, work }) {
 <div class="stage-gl" aria-hidden="true"><canvas></canvas></div>
 <section class="hero"><div class="wrap hero-in">
 <h1><span class="l"><span>Good businesses</span></span> <span class="l"><span>deserve to</span></span> <span class="l"><span class="mark">be found.</span></span></h1>
-<div class="hero-side"><p>${text(c.sub)}</p><div class="hero-act">${waBtn()}<a class="go" href="#work">See our work</a></div></div>
+<div class="hero-side"><p>${text(c.sub)}</p><div class="hero-act">${waBtn()}<a class="go" href="/work/">See our work</a></div></div>
 </div><div class="hero-logo">${pic('hero-logo', 1200, 1200, 'The Brandspace logo as a shiny 3D object: a green speech bubble with a play sign, joined to three dots', { widths: [800, 1200], sizes: '(max-width:900px) clamp(150px,calc(100svh - 420px),94vw), min(42vw,60svh)', eager: true })}</div></section>
 </div>
 
 <section class="sec wrap" aria-labelledby="places"><h2 id="places" class="places-h">${text(c.places_h)}</h2>
 <div class="places">${c.places.map((p, i) => `<article class="place" data-tilt><div class="place-t"><span class="k">${text(p.k)}</span><h3>${text(p.h)}</h3><p>${rich(p.p)}</p></div><div class="place-a" aria-hidden="true"><div class="place-i" data-near="2">${pic(`dots/${nodes[i]}`, 1400, [1200, 800, 1095][i], '', { widths: [700, 1400], sizes: '(max-width:900px) 92vw, 50vw' })}</div>${says[i]}</div></article>`).join('\n')}</div></section>
-
-<section class="sec wrap" id="work"><div class="sec-h"><h2>${text(c.work_h)}</h2><p>${rich(c.work_p)}</p></div>
-<div class="tiles">${work.projects.map(p => `<a class="tile" href="/work/#${p.id}">${art(p)}<div class="cap"><h3>${text(p.name)}</h3><p>${text([p.type, p.place].filter(Boolean).join(', '))}</p></div></a>`).join('\n')}</div>
-<div class="peek" aria-hidden="true">See the project</div>
-<p class="acts"><a class="go" href="/work/">Businesses we have worked with</a></p></section>
 
 <section class="sec wrap"><div class="sec-h"><h2>${text(c.services_h)}</h2><p>${rich(c.services_p)}</p></div>
 <div class="svc"><div class="svc-list">${services.map((s, i) => `<a href="/services/${s.slug}/" data-svc="${s.slug}"${i ? '' : ' class="on"'}><h3>${text(s.name)}</h3><p>${text(s.short)}</p>${has(`img/svc/${s.slug}-600.avif`) ? `<img src="/img/svc/${s.slug}-600.avif" width="300" height="300" alt="" loading="lazy">` : ''}</a>`).join('')}</div>

@@ -8,7 +8,7 @@ const HEAD = (t, v) => `<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/host.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/js/ui.js?v=${v}">
 <link rel="stylesheet" href="/css/site.css?v=${v}"><link rel="stylesheet" href="/css/app.css?v=${v}">

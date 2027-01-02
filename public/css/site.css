@@ -300,6 +300,7 @@ p{text-wrap:pretty}
   .how li,.how li:nth-child(even){display:grid;grid-template-columns:60px 1fr;gap:2px 18px;padding:18px 0;border-bottom:1px solid var(--hair)}
   .how .dot{width:60px;grid-row:1/3;margin:0}.how h3{align-self:end;margin:0}.how p{color:var(--quiet)}.how-l{display:none}
 }
+@media (min-width:600px) and (max-width:900px){.hero-logo{top:clamp(0px,calc(50svh - 510px),56px);width:clamp(150px,calc(100svh - 560px),80vw)}}
 /* phone */
 @media (max-width:760px){
   .hero{min-height:max(540px,calc(100svh - var(--top)));padding-block:min(68vw,36svh) 28px}
