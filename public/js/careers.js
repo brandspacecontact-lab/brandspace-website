@@ -47,9 +47,9 @@ if (backTo && ['office', 'online'].includes(from)) backTo.href = `/careers/creat
 /* ---- the profile builder ---- */
 async function builder(box) {
   const $ = s => box.querySelector(s), mode = box.dataset.mode;
-  const form = $('form'), signin = $('[data-signin]'), said = $('.say-a'), err = $('.err'), file = $('#a-photo'), preview = $('[data-preview]'), initial = $('[data-initial]'), send = $('button[type=submit]'), back = $('[data-back]'), view = $('[data-view]'), stepsBox = $('[data-steps]');
-  const steps = $$('.step', box), marks = $$('.prog li', box), el = form.elements;
-  let photo = '', has = false, at = 0, sending = false;
+  const form = $('form'), signin = $('[data-signin]'), said = $('.say-a'), err = $('.err'), file = $('#a-photo'), preview = $('[data-preview]'), initial = $('[data-initial]'), send = $('button[type=submit]'), view = $('[data-view]'), stepsBox = $('[data-steps]'), thumb = $('[data-thumb]'), photoText = $('#a-photo-t');
+  const el = form.elements;
+  let photo = '', has = false, sending = false;
   const say = t => { said.textContent = t; said.hidden = !t; };
   const fail = (t, field) => { // the message sits with the wrong field, or above the buttons, and is scrolled into view
     err.textContent = t; err.hidden = !t; if (!t) return;
@@ -60,16 +60,13 @@ async function builder(box) {
     const r = await fetch('/api/careers/' + path, data ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-brandspace': '1' }, body: JSON.stringify(data) } : {});
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not go through. Please try again.'); return j;
   };
-  const show = i => {
-    at = i; steps.forEach((s, n) => s.classList.toggle('on', n === i)); marks.forEach((m, n) => { m.classList.toggle('ok', n < i); n === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current'); });
-    $('.bar i').style.setProperty('--p', `${(i + 1) / steps.length * 100}%`); back.hidden = !i; send.textContent = i < steps.length - 1 ? 'Next' : has ? 'Update application' : 'Send application';
-  };
+  const label = () => { send.textContent = has ? 'Update application' : 'Send application'; };
   const live = () => { // the card fills itself as you type
     const name = el.name.value.trim(), about = el.about.value.trim(), tag = (k, t) => { const n = $(`[data-live=${k}]`); n.textContent = t; n.hidden = !t; };
     $('[data-live=name]').textContent = name || 'Your name'; $('[data-live=about]').textContent = about || 'A few words about you will show here.';
     initial.textContent = name ? [...name][0].toUpperCase() : '+'; tag('age', el.age.value ? `${el.age.value} years` : ''); tag('portfolio', el.portfolio.value.startsWith('https://') ? 'Portfolio added' : '');
   };
-  const picture = src => { preview.src = src; preview.hidden = !src; initial.hidden = !!src; };
+  const picture = src => { for (const i of [preview, thumb]) { i.src = src; i.hidden = !src; } initial.hidden = !!src; thumb.nextElementSibling.hidden = !!src; photoText.textContent = src ? 'Change your photo' : 'Add your photo'; };
   form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); if (!err.hidden && e.target !== file) fail(''); live(); });
 
   file.addEventListener('change', async () => {
@@ -84,31 +81,29 @@ async function builder(box) {
     wait(false);
   });
 
-  // [step, field, is it wrong, message]
+  // [field, is it wrong, message], in the order they appear
   const rules = () => [
-    [0, file, !photo && !has, 'Please add a profile photo.'],
-    [0, el.name, !el.name.value.trim(), 'Please write your name.'],
-    [1, el.phone, (n => n < 8 || n > 15)(el.phone.value.replace(/\D/g, '').length), 'Please check the phone number.'],
-    [1, el.age, !(Number(el.age.value) >= 18 && Number(el.age.value) <= 99), 'You need to be 18 or over to apply.'],
-    [1, el.portfolio, el.portfolio.value && !el.portfolio.value.startsWith('https://'), 'The portfolio link must start with https://'],
-    [2, el.about, !el.about.value.trim(), 'Please write a little about yourself.'],
-    [2, el.consent, !el.consent.checked, 'Please tick the box that lets us store your details.'],
+    [file, !photo && !has, 'Please add a profile photo. It is required.'],
+    [el.name, !el.name.value.trim(), 'Please write your name.'],
+    [el.phone, (n => n < 8 || n > 15)(el.phone.value.replace(/\D/g, '').length), 'Please check the phone number.'],
+    [el.age, !(Number(el.age.value) >= 18 && Number(el.age.value) <= 99), 'You need to be 18 or over to apply.'],
+    [el.portfolio, el.portfolio.value && !el.portfolio.value.startsWith('https://'), 'The portfolio link must start with https://'],
+    [el.about, !el.about.value.trim(), 'Please write a little about yourself.'],
+    [el.consent, !el.consent.checked, 'Please tick the box that lets us store your details.'],
   ];
-  const stop = upto => { const r = rules().find(x => x[0] <= upto && x[2]); if (!r) return false; const [step, field, , text] = r; if (step !== at) show(step); field.setAttribute('aria-invalid', 'true'); fail(text, field); return true; };
-  back.addEventListener('click', () => { fail(''); show(at - 1); });
+  const stop = () => { const r = rules().find(x => x[1]); if (!r) return false; const [field, , text] = r; field.setAttribute('aria-invalid', 'true'); fail(text, field); return true; };
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (sending) return; fail(''); say('');
-    if (at < steps.length - 1) { if (!stop(at)) { show(at + 1); form.querySelector('.panel').scrollIntoView({ block: 'start' }); steps[at].querySelector('input,textarea').focus({ preventScroll: true }); } return; }
-    if (stop(2)) return;
+    if (stop()) return;
     sending = true; send.disabled = true; send.textContent = 'Sending'; wait(true);
     try {
       await api('apply', { name: el.name.value, phone: el.phone.value, mode: el.mode.value, age: Number(el.age.value), portfolio: el.portfolio.value.trim(), about: el.about.value, consent: el.consent.checked, team: el.team.checked, photo });
       location.assign('/careers/thank-you/?mode=' + mode); return;
     } catch (x) { fail(x.message); }
-    sending = false; send.disabled = false; wait(false); show(at);
+    sending = false; send.disabled = false; wait(false); label();
   });
   $('[data-out]').addEventListener('click', async () => { try { await api('out', {}); location.replace(location.pathname); } catch (x) { fail(x.message); } });
-  $('[data-edit]').addEventListener('click', () => { view.hidden = true; stepsBox.hidden = false; file.disabled = false; say(''); show(0); el.name.focus({ preventScroll: true }); });
+  $('[data-edit]').addEventListener('click', () => { view.hidden = true; stepsBox.hidden = false; file.disabled = false; say(''); label(); el.name.focus({ preventScroll: true }); });
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // coming back from the thank-you page
 
   const words = { again: 'The sign-in did not finish. Please try again.', cancelled: 'The sign-in was cancelled. You can try again.', setup: 'Sign-in with Google is not switched on yet. Please WhatsApp us.' }, word = new URLSearchParams(location.search).get('say');

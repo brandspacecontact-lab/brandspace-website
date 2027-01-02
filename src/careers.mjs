@@ -34,7 +34,7 @@ ${band()}
 const G = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8L20 3.2A12 12 0 0 0 1.3 6.6l4 3.1C6.2 6.9 8.9 4.8 12 4.8Z"/></svg>';
 
 const apply = (mode, m) => `<section class="apply" id="apply" data-apply data-mode="${mode}"><div class="wrap">
-<div class="apply-h"><h2 class="rv">Build your profile</h2><p class="rv">Apply for the ${m.short} internship. One application for each Google account. You can sign in again to see or change it.</p></div>
+<div class="apply-h"><h2 class="rv">Build your profile</h2><p class="rv">Apply for the ${m.short} internship. One application for each Google account. You can sign in again to see or change it.</p><p class="need">A profile photo is required. Keep one ready.</p></div>
 <p class="say-a" role="status" hidden></p>
 <div class="signin" data-signin>
 <div class="pcard ghost" aria-hidden="true"><div class="cover"></div><div class="ava"></div><i></i><i></i><i></i></div>
@@ -43,26 +43,26 @@ const apply = (mode, m) => `<section class="apply" id="apply" data-apply data-mo
 <form class="builder" novalidate hidden>
 <div class="pcard">
 <div class="cover" aria-hidden="true"></div>
-<div class="f photo"><input id="a-photo" class="vh" type="file" accept="image/jpeg,image/png,image/webp"><label class="ava" for="a-photo"><img data-preview width="128" height="128" alt="Your chosen photo" hidden><span data-initial aria-hidden="true">+</span><b>Add photo</b></label></div>
+<div class="ava" aria-hidden="true"><img data-preview width="128" height="128" alt="" hidden><span data-initial>+</span></div>
 <div class="pbody"><p class="pname" data-live="name">Your name</p><p class="prole">Creative Media Intern applicant</p><p class="pplace">${m.place}</p><p class="pabout" data-live="about">A few words about you will show here.</p><ul class="ptags"><li data-live="age" hidden></li><li data-live="portfolio" hidden></li></ul></div>
 <p class="who">Signed in as <b data-email></b> <button type="button" class="link" data-out>Sign out</button></p>
 </div>
 <div class="panel">
 <div data-view hidden><p class="done-k">Application sent</p><h3>Your profile is with us.</h3><p data-view-note>You can change it whenever you like.</p><button class="btn" type="button" data-edit>Edit</button></div>
 <div data-steps>
-<ol class="prog" aria-label="Steps"><li aria-current="step">You</li><li>Details</li><li>About</li></ol><div class="bar" aria-hidden="true"><i></i></div>
-<fieldset class="step on"><legend>Say hello</legend><p class="hint">Tap the circle on your card to add a photo. We crop it to a square and make it small before sending.</p>
-<div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required maxlength="80"></div></fieldset>
-<fieldset class="step"><legend>How we reach you</legend>
+<h3 class="form-h">Your details</h3><p class="hint">Fill in everything, then send once. Only the portfolio link and the last tick box are optional.</p>
+<div class="fields">
+<div class="f"><p class="lbl" id="a-photo-l">Profile photo <b>Required</b></p><input id="a-photo" class="vh" type="file" accept="image/jpeg,image/png,image/webp" aria-required="true" aria-labelledby="a-photo-l a-photo-t"><label class="drop" for="a-photo"><span class="thumb" aria-hidden="true"><img data-thumb width="72" height="72" alt="" hidden><span>+</span></span><span><b id="a-photo-t">Add your photo</b><small>JPG, PNG or WebP. We crop it to a square.</small></span></label></div>
+<div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required maxlength="80"></div>
 <div class="f"><label for="a-tel">Phone or WhatsApp</label><input id="a-tel" name="phone" type="tel" autocomplete="tel" required maxlength="24"></div>
 <div class="f"><label for="a-age">Age</label><input id="a-age" name="age" type="number" inputmode="numeric" min="18" max="99" required></div>
-<div class="f"><label for="a-link">Portfolio link (optional)</label><input id="a-link" name="portfolio" type="url" maxlength="300" placeholder="https://"></div></fieldset>
-<fieldset class="step"><legend>In your words</legend>
+<div class="f"><label for="a-link">Portfolio link (optional)</label><input id="a-link" name="portfolio" type="url" maxlength="300" placeholder="https://"></div>
 <div class="f"><label for="a-about">About yourself</label><textarea id="a-about" name="about" required maxlength="1500" placeholder="What you like making, what you have tried, and why you want this."></textarea></div>
 <input type="hidden" name="mode" value="${mode}">
-<div class="pick"><label><input type="checkbox" name="consent" required> I agree that Brandspace may store these details to consider my application.</label><label><input type="checkbox" name="team"> If I am selected, show my name and photo on the Brandspace team page. (Optional)</label></div></fieldset>
+<div class="pick"><label><input type="checkbox" name="consent" required> I agree that Brandspace may store these details to consider my application.</label><label><input type="checkbox" name="team"> If I am selected, show my name and photo on the Brandspace About page. (Optional)</label></div>
+</div>
 <p class="err" role="alert" hidden></p>
-<div class="nav-b"><button class="back" type="button" data-back hidden>Back</button><button class="btn" type="submit">Next</button></div>
+<div class="nav-b"><button class="btn" type="submit">Send application</button></div>
 </div></div>
 </form>
 </div></section>`;
