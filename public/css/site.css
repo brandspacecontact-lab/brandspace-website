@@ -268,7 +268,7 @@ p{text-wrap:pretty}
 .foot-b p:first-child{margin-right:auto}
 
 /* the small 3D logo, while a page is on its way */
-.spin{width:72px;height:72px;background:url(/img/loader.webp) 0 0/2400% 100% no-repeat;background-image:image-set(url(/img/loader.avif) type("image/avif"),url(/img/loader.webp) type("image/webp"));animation:spin 1.5s steps(23,jump-none) infinite}
+.spin{width:72px;height:72px;background:url(/img/loader.webp) 0 0/2400% 100% no-repeat;background-image:image-set(url(/img/loader.avif) type("image/avif"),url(/img/loader.webp) type("image/webp"));animation:spin 1.5s steps(24,jump-none) infinite}
 .wait:not(.on) .spin{animation:none}.wait:not(.on,.rdy) .spin{background-image:none}
 @keyframes spin{to{background-position:100% 0}}
 .wait{position:fixed;z-index:120;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:32px;background:var(--white);box-shadow:0 3px 6px #0000001a,0 30px 60px #00000030;display:grid;place-items:center;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .2s,transform .3s var(--out),visibility 0s .2s}
@@ -344,12 +344,6 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.spin{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media print{.top,.foot,.stage-gl{display:none}}
 
-/* careers form and the people the team chose to show */
+/* the people the team chose to show */
 [hidden]{display:none!important}
-.apply>*{min-width:0}.apply .small{margin-top:14px;font-size:.9375rem}.apply [data-signin] .btn{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.say-a{background:var(--white);border-radius:var(--r-m);padding:16px 20px;font-weight:600;margin-bottom:16px}
-.form .who{grid-column:1/-1;overflow-wrap:anywhere}.link{border:0;background:none;padding:8px 0;font:inherit;text-decoration:underline;cursor:pointer}
-.form .pick{border:0;padding:0;margin:0;min-width:0;display:grid;gap:4px}.form .pick legend{font-weight:500;font-size:.9375rem;padding:0;margin-bottom:6px}
-.form .pick label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding-block:9px;font-size:1rem}.form .pick input{appearance:auto;width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0;accent-color:#000}
-.form .photo img{width:96px;height:96px;border-radius:50%;object-fit:cover}.form .photo input{padding:12px;min-width:0}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--gap)}.people img{width:min(160px,100%);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:12px}.people h3{font-size:1.25rem;overflow-wrap:anywhere}.people p{color:var(--quiet)}

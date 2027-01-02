@@ -13,7 +13,7 @@ export const crumbs = c => c.length > 1 ? `<nav class="crumbs wrap" aria-label="
 const NAV = [['/work/', 'Work'], ['/services/', 'Services'], ['/industries/', 'Industries'], ['/about/', 'About'], ['/blog/', 'Guides']];
 const RULES = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: '/*' }, ...['/portal/*', '/admin/*', '/api/*', '/img/*'].map(h => ({ not: { href_matches: h } }))] }, eagerness: 'moderate' }] });
 
-export function page({ path, title, description, body, ld = [], trail = [], home = false, js = [], share, type = 'website', noindex = false, preload = '', site }) {
+export function page({ path, title, description, body, ld = [], trail = [], home = false, js = [], share, type = 'website', noindex = false, preload = '', css = [], cls = '', site }) {
   const url = HOST + path, img = `${HOST}/img/share/${share || 'home'}.jpg`, on = h => path === h || (h !== '/' && path.startsWith(h));
   const graph = [...ld, ...(trail.length > 1 ? [crumbsLd(trail)] : [])];
   return `<!doctype html>
@@ -31,11 +31,11 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/host.woff2" as="font" type="font/woff2" crossorigin>
-${preload}<link rel="stylesheet" href="/css/site.css?v=${site.v}">
+${preload}<link rel="stylesheet" href="/css/site.css?v=${site.v}">${css.map(f => `\n<link rel="stylesheet" href="/css/${f}?v=${site.v}">`).join('')}
 <script type="speculationrules">${RULES}</script>
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body>
+<body${cls ? ` class="${cls}"` : ''}>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="/" aria-label="Brandspace, home page"><img src="/img/logo.svg" width="173" height="42" alt="Brandspace"></a>
