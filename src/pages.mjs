@@ -149,14 +149,62 @@ export const workPage = c => ({
 ${sections(c.sections)}${faqs(c.faq_h || 'About this work', c.faqs)}${call(c.cta || 'Your business could be next.')}`,
 });
 export const aboutPage = c => ({
-  title: c.title, description: c.description, share: 'about', trail: [['Home', '/'], ['About', '/about/']],
+  title: c.title, description: c.description, share: 'about', js: ['team.js'], trail: [['Home', '/'], ['About', '/about/']],
   ld: [{ '@type': 'AboutPage', name: c.h1, url: HOST + '/about/', about: BIZ }, ...(c.team || []).map(m => ({ ...PERSON(m.name), jobTitle: m.role, worksFor: BIZ }))],
   body: `<section class="page-h wrap"><div class="split"><div><h1>${text(c.h1)}</h1><p class="lead">${rich(c.answer)}</p></div>${logoArt}</div></section>
 ${c.team?.length ? `<section class="sec wrap"><h2 class="sub-h">${text(c.team_h || 'Who runs Brandspace')}</h2><ul class="team">${c.team.map(m => `<li id="${slugOf(m.name)}"><h3>${text(m.name)}</h3><b>${text(m.role)}</b><p>${rich(m.line || m.d || '')}</p></li>`).join('')}</ul></section>` : ''}
+<section class="sec wrap" data-people hidden><h2 class="sub-h">Also on the team</h2><ul class="people"></ul></section>
 ${sections(c.sections)}
 ${c.ai ? `<section class="sec wrap"><div class="two"><div><h2>${text(c.ai.h || c.ai_h || 'Is AI used in the work?')}</h2>${paras(c.ai.p || c.ai.text || c.ai)}</div><div><h2>Where to find us</h2><p>${esc(ADDRESS)}</p><p style="margin-top:1em">${text(HOURS)}</p></div></div></section>` : ''}
 ${faqs(c.faq_h || 'Questions about us', c.faqs)}${call(c.cta || 'Come and say hello.')}`,
 });
+const INTERN = {
+  office: { short: 'office', h1: 'Creative media intern, Kalyan office', title: 'Creative Media Internship in Kalyan | Brandspace', description: 'Apply for the office internship in creative media at Brandspace in Kalyan: content, design, reels and social media. Age 18 and over.',
+    lead: 'Brandspace is a marketing agency in Kalyan. We are looking for an intern for creative media work at our office: content, design, reels and social media.',
+    where: ['Where you work', `At our office: ${esc(ADDRESS)}. The office is open Monday to Saturday, 10 am to 8 pm.`], other: ['online', 'Cannot come to Kalyan? See the online internship'] },
+  online: { short: 'online', h1: 'Creative media intern, online', title: 'Online Creative Media Internship | Brandspace', description: 'Apply for the online internship in creative media at Brandspace: content, design, reels and social media from where you are. Age 18 and over.',
+    lead: 'Brandspace is a marketing agency in Kalyan, India. We are looking for an online intern for creative media work: content, design, reels and social media.',
+    where: ['Where you work', 'Online, from where you are. You do not need to come to our office.'], other: ['office', 'Near Kalyan? See the office internship'] },
+};
+const internAt = mode => `/careers/creative-media-intern-${mode}/`;
+export const careersPage = () => ({
+  title: 'Careers: Creative Media Internship | Brandspace', description: 'Creative media internships at Brandspace, a marketing agency in Kalyan. Choose the office internship or the online internship and apply.',
+  trail: [['Home', '/'], ['Careers', '/careers/']],
+  body: `<section class="page-h wrap plain"><h1>Creative media internship</h1><p class="lead">Brandspace is a marketing agency in Kalyan. We are looking for interns for creative media work: content, design, reels and social media. There are two ways to do it. Choose the one that suits you.</p></section>
+<section class="sec wrap"><ul class="rows">
+<li><h2><a href="${internAt('office')}">Office internship in Kalyan</a></h2><p>You work at our office in Kalyan West, opposite the railway station. Open to anyone aged 18 or over.</p></li>
+<li><h2><a href="${internAt('online')}">Online internship</a></h2><p>You work from where you are. Open to anyone aged 18 or over.</p></li>
+</ul></section>
+<section class="sec wrap"><h2 class="sub-h">How to apply</h2><p class="lead">Open one of the two pages, sign in with Google and fill in the form. You can have one application at a time. Questions: call or WhatsApp <a class="nb" href="tel:${TEL}">${TEL_T}</a>.</p></section>`,
+});
+export const internPage = mode => { const m = INTERN[mode]; return {
+  title: m.title, description: m.description, trail: [['Home', '/'], ['Careers', '/careers/'], [m.h1, internAt(mode)]], js: ['careers.js'],
+  body: `<section class="page-h wrap plain"><h1>${m.h1}</h1><p class="lead">${m.lead}</p><div class="acts"><a class="btn" href="#apply">Apply now</a><a class="go" href="${internAt(m.other[0])}">${m.other[1]}</a></div></section>
+<section class="sec wrap"><h2 class="sub-h">About the internship</h2><ul class="rows">
+<li><h3>The work</h3><p>Creative media: content, design, reels and social media.</p></li>
+<li><h3>${m.where[0]}</h3><p>${m.where[1]}</p></li>
+<li><h3>Who can apply</h3><p>Anyone aged 18 or over. You need a Google account to send the form.</p></li>
+<li><h3>Questions</h3><p>Call or WhatsApp <a class="nb" href="tel:${TEL}">${TEL_T}</a>.</p></li>
+</ul></section>
+<section class="sec wrap" id="apply"><div class="box-m apply"><div><h2>Apply for the ${m.short} internship</h2><p class="lead" style="margin-top:1em">Sign in with Google, then fill in the form. One application for each Google account. You can sign in again to change it.</p></div>
+<div data-apply data-mode="${mode}">
+<p class="say-a" role="status" hidden></p>
+<div data-signin><a class="btn w" href="/api/careers/google?mode=${mode}">Sign in with Google</a><p class="small">We read your name and email from Google. See the <a href="/privacy-policy/#applicants">privacy policy</a>.</p><noscript><p class="small">The form needs JavaScript. Please switch it on, or WhatsApp us.</p></noscript></div>
+<form class="form" novalidate hidden>
+<p class="w who">Signed in as <b data-email></b>. <button type="button" class="link" data-out>Sign out</button></p>
+<div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required maxlength="80"></div>
+<div class="f"><label for="a-tel">Phone or WhatsApp</label><input id="a-tel" name="phone" type="tel" autocomplete="tel" required maxlength="24"></div>
+<input type="hidden" name="mode" value="${mode}">
+<div class="f"><label for="a-age">Age</label><input id="a-age" name="age" type="number" inputmode="numeric" min="18" max="99" required></div>
+<div class="f"><label for="a-link">Portfolio link (optional)</label><input id="a-link" name="portfolio" type="url" maxlength="300" placeholder="https://"></div>
+<div class="f w"><label for="a-about">About yourself</label><textarea id="a-about" name="about" required maxlength="1500" placeholder="What you like making, what you have tried, and why you want this."></textarea></div>
+<div class="f w photo"><label for="a-photo">Profile photo</label><img data-preview width="96" height="96" alt="Your chosen photo" hidden><input id="a-photo" type="file" accept="image/jpeg,image/png,image/webp"><small>We crop it to a square and make it small before sending.</small></div>
+<div class="w pick"><label><input type="checkbox" name="consent" required> I agree that Brandspace may store these details to consider my application.</label><label><input type="checkbox" name="team"> If I am selected, show my name and photo on the Brandspace team page. (Optional)</label></div>
+<p class="err" role="alert" hidden></p>
+<button class="btn w" type="submit">Send application</button>
+</form>
+</div></div></section>`,
+}; };
 export const contactPage = (c, { services }) => ({
   title: c.title, description: c.description, share: 'contact', trail: [['Home', '/'], ['Contact', '/contact/']], ld: [{ '@type': 'ContactPage', name: c.h1, url: HOST + '/contact/', about: BIZ }, BUSINESS],
   body: `${contactBox({ h: c.h1, p: c.answer, services, h1: true }).replace('class="sec wrap"', 'class="wrap" style="padding-top:24px"')}

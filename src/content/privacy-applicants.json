@@ -1,0 +1,15 @@
+{
+ "updated": "2 January 2027",
+ "cookie": "When you sign in to apply, we set a login cookie that lasts one day.",
+ "section": {
+  "id": "applicants",
+  "h2": "When you apply to work with us",
+  "text": [
+   "To apply you sign in with Google. Google sends us your name, email address and Google account ID, and we set a login cookie that lasts one day. This does not give you access to the client portal.",
+   "We store your name, email, phone number, whether you want to work at the office or online, your age, what you write about yourself, your portfolio link if you add one, your profile photo, and your choices in the two consent boxes. We use them only to consider your application and to contact you about it. They are stored in our database on Cloudflare and are seen by the Brandspace team.",
+   "Your name, photo and the role are shown on our About page only if you ticked the optional box and we choose to add you. If you change your application, you are taken off that page until we have looked at it again.",
+   "If we have not selected you, your application and photo are deleted automatically 2 months after you last sent or changed it. Applications we have selected, and people shown on our team page, are kept until you ask us to delete them.",
+   "To have your application and photo deleted, or to be taken off the team page, call or WhatsApp +91 94545 09113 from the number you applied with, or write to the address at the end of this page."
+  ]
+ }
+}

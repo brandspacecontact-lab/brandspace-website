@@ -3,6 +3,7 @@ import { Err, str, isDate, isId, isEmail, now, today, addDays } from './util.js'
 import { isMetric, CHANNELS, KINDS } from './metrics.js';
 import { note } from './db.js';
 import { overview } from './portal.js';
+import { applicants } from './careers.js';
 const num = v => { if (v === '' || v == null) return null; const n = Number(v); if (!Number.isFinite(n) || Math.abs(n) > 1e12) throw new Err(400, 'Please write a number.'); return n; };
 const one = (v, list, d) => list.includes(v) ? v : d, flag = v => v === false || v === 0 || v === '0' ? 0 : 1;
 const date = (v, need = true) => { if (!v && !need) return null; if (!isDate(v)) throw new Err(400, 'Please choose a date.'); return v; };
@@ -64,13 +65,14 @@ export async function importRows(q, u, { client, rows }) { // numbers from a fil
   await note(q, u.email, 'added numbers', `${client} ${l.length}`); return { saved: l.length };
 }
 export async function home(q, env) {
-  const t = today(), [clients, enquiries, team, google, office, log] = await Promise.all([
+  const t = today(), [clients, enquiries, team, google, office, log, applied] = await Promise.all([
     q.all(`SELECT c.*,(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1) AS today_all,(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1 AND w.status='done') AS today_done,(SELECT COUNT(*) FROM users u WHERE u.client_id=c.id) AS people,(SELECT MAX(last_login) FROM users u WHERE u.client_id=c.id) AS seen FROM clients c ORDER BY c.status,c.name`, t, t),
     q.all('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 100'), q.all(`SELECT id,email,name,role,active,last_login FROM users WHERE role='admin' ORDER BY id`),
     q.one(`SELECT note,updated_at FROM secrets WHERE name='google'`), q.one(`SELECT value FROM meta WHERE name='office_push'`), q.all('SELECT who,action,target,created_at FROM audit ORDER BY id DESC LIMIT 30'),
+    applicants(q),
   ]);
   let g = null; try { g = google && { ...JSON.parse(atob(google.note.replace(/-/g, '+').replace(/_/g, '/'))), at: google.updated_at }; } catch {}
-  return { today: t, clients, enquiries, team, google: g, office: office ? JSON.parse(office.value) : null, log, set: { google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), office: !!env.OFFICE_KEY, data: !!env.DATA_KEY, key: !!env.GOOGLE_API_KEY, meta: !!env.META_TOKEN } };
+  return { today: t, clients, enquiries, applicants: applied, team, google: g, office: office ? JSON.parse(office.value) : null, log, set: { google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), office: !!env.OFFICE_KEY, data: !!env.DATA_KEY, key: !!env.GOOGLE_API_KEY, meta: !!env.META_TOKEN } };
 }
 export async function full(q, c) {
   const [o, people, conns, work, keywords, latest] = await Promise.all([overview(q, c), q.all('SELECT id,email,name,role,active,last_login FROM users WHERE client_id=? ORDER BY id', c.id), q.all('SELECT * FROM connections WHERE client_id=?', c.id),

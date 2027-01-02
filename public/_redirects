@@ -6,3 +6,5 @@
 /book-slot /contact/ 301
 /blog/category/* /blog/ 301
 /login /portal/ 302
+/careers/creative-media-intern/ /careers/ 301
+/careers/creative-media-intern /careers/ 301

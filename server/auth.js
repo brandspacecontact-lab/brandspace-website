@@ -1,19 +1,20 @@
 // Sign in with Google. Invite only: the admin adds an email first. No passwords are kept anywhere.
 import { Err, go, random, sha, b64u, unb64u, cookie, setCookie, seal, now } from './util.js';
 import { limit, note } from './db.js';
+import { careersPage, APPLY, APPLY_SECONDS } from './careers.js';
 const SESSION = '__Host-bs', FLOW = '__Host-bs-flow', DAY = 86400;
 export const READ_SCOPES = ['https://www.googleapis.com/auth/analytics.readonly', 'https://www.googleapis.com/auth/webmasters.readonly', 'https://www.googleapis.com/auth/business.manage'];
 const pack = o => b64u(new TextEncoder().encode(JSON.stringify(o))), unpack = s => { try { return JSON.parse(new TextDecoder().decode(unb64u(s))); } catch { return null; } };
 export const admins = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
 
 export async function start(req, env, url, purpose = 'login') {
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return go('/portal/?say=setup');
-  const next = url.searchParams.get('next') === 'admin' ? '/admin/' : '/portal/', f = { state: random(), nonce: random(), verifier: random(48), next, purpose };
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return go(purpose === 'apply' ? careersPage(url.searchParams.get('mode')) + '?say=setup#apply' : '/portal/?say=setup');
+  const next = url.searchParams.get('next') === 'admin' ? '/admin/' : '/portal/', f = { state: random(), nonce: random(), verifier: random(48), next, purpose, mode: url.searchParams.get('mode') };
   const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: url.origin + '/api/auth/callback', response_type: 'code', state: f.state, nonce: f.nonce, code_challenge: await sha(f.verifier), code_challenge_method: 'S256', scope: purpose === 'connect' ? ['openid', 'email', ...READ_SCOPES].join(' ') : 'openid email profile', ...(purpose === 'connect' ? { access_type: 'offline', prompt: 'consent' } : { prompt: 'select_account' }) });
   return go('https://accounts.google.com/o/oauth2/v2/auth?' + q, [setCookie(FLOW, pack(f), 600)]);
 }
 export async function back(req, env, url, q) {
-  const f = unpack(cookie(req, FLOW)), clear = setCookie(FLOW, '', 0), say = (w, to = '/portal/') => go(`${to}?say=${w}`, [clear]);
+  const f = unpack(cookie(req, FLOW)), clear = setCookie(FLOW, '', 0), say = (w, to = f?.purpose === 'apply' ? careersPage(f.mode) : '/portal/') => go(`${to}?say=${w}`, [clear]);
   if (!f?.state || url.searchParams.get('state') !== f.state) return say('again');
   if (url.searchParams.get('error') || !url.searchParams.get('code')) return say('cancelled');
   await limit(q, 'login:' + (req.headers.get('cf-connecting-ip') || 'local'), 30, 600);
@@ -22,6 +23,15 @@ export async function back(req, env, url, q) {
   const tok = await r.json(), c = unpack(String(tok.id_token || '').split('.')[1] || ''); // it comes straight from Google over HTTPS
   if (!c || !['https://accounts.google.com', 'accounts.google.com'].includes(c.iss) || c.aud !== env.GOOGLE_CLIENT_ID || c.exp * 1000 < now() || c.nonce !== f.nonce || !c.sub || c.email_verified !== true) return say('again');
   const email = String(c.email).toLowerCase();
+
+  if (f.purpose === 'apply') { // a job applicant: never a portal user, never a portal session
+    const token = random();
+    await q.batch([
+      q.prep('INSERT INTO applicant_sessions (hash,google_sub,email,name,expires_at) VALUES (?,?,?,?,?)', await sha(token), c.sub, email, String(c.name || '').slice(0, 80), now() + APPLY_SECONDS * 1000),
+      q.prep('DELETE FROM applicant_sessions WHERE expires_at<?', now()),
+    ]);
+    return go(careersPage(f.mode) + '#apply', [clear, setCookie(APPLY, token, APPLY_SECONDS)]);
+  }
 
   if (f.purpose === 'connect') { // the agency's Google account, only to read results
     const me = await who(req, q); if (me?.role !== 'admin') return say('no');

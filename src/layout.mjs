@@ -60,7 +60,7 @@ ${body}
 <address><a class="tel" href="tel:${TEL}">${TEL_T}</a><br>${esc(ADDRESS)}<br>${text(HOURS)}</address></div>
 <div><h2>Services</h2><ul>${site.services.map(s => `<li><a href="/services/${s.slug}/">${text(s.name)}</a></li>`).join('')}</ul></div>
 <div><h2>Industries</h2><ul>${site.industries.map(s => `<li><a href="/industries/${s.slug}/">${text(s.name)}</a></li>`).join('')}</ul></div>
-<div><h2>Brandspace</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About</a></li><li><a href="/blog/">Guides</a></li><li><a href="/contact/">Contact</a></li><li><a href="/digital-marketing-agency-kalyan/">Digital marketing agency in Kalyan</a></li><li><a href="/portal/">Client login</a></li><li><a href="${INSTA}" rel="noopener me">Instagram</a></li></ul></div>
+<div><h2>Brandspace</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About</a></li><li><a href="/blog/">Guides</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/digital-marketing-agency-kalyan/">Digital marketing agency in Kalyan</a></li><li><a href="/portal/">Client login</a></li><li><a href="${INSTA}" rel="noopener me">Instagram</a></li></ul></div>
 </div>
 <div class="foot-b"><p>© ${site.year} Brandspace, Kalyan, India</p><p><a href="/privacy-policy/">Privacy policy</a></p><p><a href="/terms/">Terms</a></p></div>
 </div></footer>

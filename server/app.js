@@ -6,6 +6,7 @@ import * as P from './portal.js';
 import * as A from './admin.js';
 import * as O from './office.js';
 import { enquiry } from './enquiry.js';
+import { careers, applicantPhoto, applicantChange } from './careers.js';
 import { refresh } from './connect.js';
 
 export async function handle(req, env, later = () => {}) {
@@ -18,7 +19,9 @@ export async function handle(req, env, later = () => {}) {
       if (p !== 'enquiry' && req.headers.get('x-brandspace') !== '1') throw new Err(403, 'This request did not come from our website.');
     }
     if (p === 'auth/google' && get) return start(req, env, url);
+    if (p === 'careers/google' && get) return start(req, env, url, 'apply');
     const q = await db(env);
+    if (p === 'team' || p.startsWith('team/') || p.startsWith('careers/')) return await careers(req, q, p, url);
     if (p === 'enquiry' && post) return await enquiry(req, q);
     if (p === 'auth/callback' && get) return await back(req, env, url, q);
     if (p === 'auth/logout' && post) return await out(req, q);
@@ -34,8 +37,8 @@ export async function handle(req, env, later = () => {}) {
     }
     if (p.startsWith('admin/')) {
       need(u, 'admin'); const a = p.slice(6);
-      if (get) { if (a === 'home') return json({ ...await A.home(q, env), me: { name: u.name, email: u.email, picture: u.picture } }); if (a === 'client') return json(await A.full(q, await P.whose(q, u, url))); if (a === 'connect') return start(req, env, url, 'connect'); }
-      else { const b = await body(req); if (a === 'save') return json(await A.save(q, u, b)); if (a === 'remove') return json(await A.remove(q, u, b)); if (a === 'numbers') return json(await A.importRows(q, u, b)); if (a === 'enquiry') return json(await A.enquiryStatus(q, u, b)); if (a === 'sync') return json({ results: await refresh(env, q, { client: String(b.client || ''), force: true, most: 7 }) }); }
+      if (get) { if (a === 'home') return json({ ...await A.home(q, env), me: { name: u.name, email: u.email, picture: u.picture } }); if (a === 'client') return json(await A.full(q, await P.whose(q, u, url))); if (a === 'connect') return start(req, env, url, 'connect'); if (a === 'applicant-photo') return await applicantPhoto(q, url.searchParams.get('id')); }
+      else { const b = await body(req); if (a === 'save') return json(await A.save(q, u, b)); if (a === 'remove') return json(await A.remove(q, u, b)); if (a === 'numbers') return json(await A.importRows(q, u, b)); if (a === 'enquiry') return json(await A.enquiryStatus(q, u, b)); if (a === 'applicant') return json(await applicantChange(q, u, b)); if (a === 'sync') return json({ results: await refresh(env, q, { client: String(b.client || ''), force: true, most: 7 }) }); }
     }
     throw new Err(404, 'There is nothing at this address.');
   } catch (e) {

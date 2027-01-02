@@ -1,6 +1,6 @@
 // The door for the virtual office. It brings work in: planned, being done, done. It cannot read clients' results or change logins.
 import { Err, same, str, isDate, isId, now, body } from './util.js';
-import { limit } from './db.js';
+import { limit, note } from './db.js';
 export async function guard(req, env, q) {
   if (!env.OFFICE_KEY || env.OFFICE_KEY.length < 32) throw new Err(503, 'The office key (OFFICE_KEY) is not set yet.');
   const ip = req.headers.get('cf-connecting-ip') || 'local';
@@ -9,6 +9,11 @@ export async function guard(req, env, q) {
 export async function push(req, q) {
   const b = await body(req, 800000), t = now(), known = new Set((await q.all('SELECT id FROM clients')).map(r => r.id)), unknown = new Set(), l = []; let n = 0;
   const work = Array.isArray(b.work) ? b.work : [], gone = Array.isArray(b.gone) ? b.gone : []; if (work.length > 500 || gone.length > 500) throw new Err(400, 'At most 500 lines at once.');
+  for (const c of (Array.isArray(b.clients) ? b.clients : []).slice(0, 20)) { // a new client from the office. It never changes a client who is already there, and gives nobody a login.
+    if (!isId(c.id)) throw new Err(400, 'A client from the office is not right.'); if (known.has(c.id)) continue;
+    const site = str(c.website, 400);
+    await q.run('INSERT INTO clients (id,name,status,website,created_at,updated_at) VALUES (?,?,?,?,?,?)', c.id, str(c.name, 80, { need: true, name: 'The client name' }), 'active', /^https:\/\/[^\s"<>]+$/.test(site) ? site : '', t, t); await note(q, 'office', 'added client', c.id); known.add(c.id);
+  }
   for (const w of work) {
     if (!isId(w.client) || !isDate(w.date) || !/^[\w:.-]{3,90}$/.test(w.ext_id || '')) throw new Err(400, 'A line from the office is not right.');
     if (!known.has(w.client)) { unknown.add(w.client); continue; }

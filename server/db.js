@@ -17,6 +17,9 @@ const V = [[
   `CREATE TABLE audit (id INTEGER PRIMARY KEY, who TEXT, action TEXT, target TEXT, created_at INTEGER)`,
   `CREATE TABLE rate (name TEXT NOT NULL, slot INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (name, slot))`,
   `CREATE TABLE secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL, note TEXT, updated_at INTEGER)`,
+], [
+  `CREATE TABLE applicants (id INTEGER PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, email TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, mode TEXT NOT NULL CHECK (mode IN ('office','online')), age INTEGER NOT NULL CHECK (age >= 18), about TEXT NOT NULL, portfolio TEXT, photo TEXT NOT NULL, photo_type TEXT NOT NULL, consent_team INTEGER NOT NULL DEFAULT 0, consented_at INTEGER NOT NULL, show_team INTEGER NOT NULL DEFAULT 0, shown_at INTEGER, status TEXT NOT NULL DEFAULT 'new', created_at INTEGER, updated_at INTEGER)`,
+  `CREATE TABLE applicant_sessions (hash TEXT PRIMARY KEY, google_sub TEXT NOT NULL, email TEXT NOT NULL, name TEXT, expires_at INTEGER NOT NULL)`,
 ]];
 let ready = null;
 export async function db(env) {
