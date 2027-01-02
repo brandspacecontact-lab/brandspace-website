@@ -25,5 +25,5 @@ const LOGIN = (h, p, next) => `<section class="login-p" id="login" hidden>
 </section>
 <noscript><p class="login-l">This page needs JavaScript. Please switch it on, or call us on +91 94545 09113.</p></noscript>`;
 const END = (f, v) => `<div class="wait" id="wait" aria-hidden="true"><div class="spin"></div></div>\n<script type="module" src="/js/${f}.js?v=${v}"></script>\n</body>\n</html>\n`;
-export const portal = v => `${HEAD('Your portal | Brandspace', v)}\n<body class="app">\n${LOGIN('See your work <span class="mark">happen</span>', 'Your plan, this week’s work, every finished task and your results, in one place.', 'portal')}\n<div id="app" hidden></div>\n${END('portal', v)}`;
+export const portal = v => `${HEAD('Your portal | Brandspace', v)}\n<body class="app">\n${LOGIN('Your private <span class="mark">client portal</span>', 'Your plan, today’s work and your results, kept for you in one calm place.', 'portal')}\n<div id="app" hidden></div>\n${END('portal', v)}`;
 export const admin = v => `${HEAD('Team | Brandspace', v)}\n<body class="app admin">\n${LOGIN('Brandspace team', 'Clients, daily work, plans and results.', 'admin')}\n<div id="app" hidden></div>\n${END('admin', v)}`;

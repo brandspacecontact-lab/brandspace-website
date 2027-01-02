@@ -20,6 +20,10 @@ const V = [[
 ], [
   `CREATE TABLE applicants (id INTEGER PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, email TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, mode TEXT NOT NULL CHECK (mode IN ('office','online')), age INTEGER NOT NULL CHECK (age >= 18), about TEXT NOT NULL, portfolio TEXT, photo TEXT NOT NULL, photo_type TEXT NOT NULL, consent_team INTEGER NOT NULL DEFAULT 0, consented_at INTEGER NOT NULL, show_team INTEGER NOT NULL DEFAULT 0, shown_at INTEGER, status TEXT NOT NULL DEFAULT 'new', created_at INTEGER, updated_at INTEGER)`,
   `CREATE TABLE applicant_sessions (hash TEXT PRIMARY KEY, google_sub TEXT NOT NULL, email TEXT NOT NULL, name TEXT, expires_at INTEGER NOT NULL)`,
+], [
+  `ALTER TABLE users ADD COLUMN title TEXT NOT NULL DEFAULT 'Sir'`, // how the portal greets this person
+  `ALTER TABLE users ADD COLUMN photo TEXT`, `ALTER TABLE users ADD COLUMN photo_type TEXT`, `ALTER TABLE users ADD COLUMN photo_at INTEGER`,
+  `ALTER TABLE clients ADD COLUMN logo TEXT`, `ALTER TABLE clients ADD COLUMN logo_type TEXT`, `ALTER TABLE clients ADD COLUMN logo_at INTEGER`,
 ]];
 let ready = null;
 export async function db(env) {

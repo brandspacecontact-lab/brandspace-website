@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/host.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=ec25bbb9">
-<link rel="stylesheet" href="/css/careers.css?v=ec25bbb9">
+<link rel="stylesheet" href="/css/site.css?v=9538159e">
+<link rel="stylesheet" href="/css/careers.css?v=9538159e">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/portal/*"}},{"not":{"href_matches":"/admin/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.brandspaces.in/"},{"@type":"ListItem","position":2,"name":"Careers","item":"https://www.brandspaces.in/careers/"},{"@type":"ListItem","position":3,"name":"Creative media intern, Kalyan office","item":"https://www.brandspaces.in/careers/creative-media-intern-office/"}]}]}</script>
 </head>
@@ -46,7 +46,7 @@
 <li class="rv" data-tilt><h3>Questions</h3><p>Call or WhatsApp <a class="nb" href="tel:+919454509113">+91 94545 09113</a>.</p></li>
 </ul></section>
 <section class="apply" id="apply" data-apply data-mode="office"><div class="wrap">
-<div class="apply-h"><h2 class="rv">Build your profile</h2><p class="rv">Apply for the office internship. One application for each Google account. You can sign in again to see or change it.</p></div>
+<div class="apply-h"><h2 class="rv">Build your profile</h2><p class="rv">Apply for the office internship. One application for each Google account. You can sign in again to see or change it.</p><p class="need">A profile photo is required. Keep one ready.</p></div>
 <p class="say-a" role="status" hidden></p>
 <div class="signin" data-signin>
 <div class="pcard ghost" aria-hidden="true"><div class="cover"></div><div class="ava"></div><i></i><i></i><i></i></div>
@@ -55,26 +55,26 @@
 <form class="builder" novalidate hidden>
 <div class="pcard">
 <div class="cover" aria-hidden="true"></div>
-<div class="f photo"><input id="a-photo" class="vh" type="file" accept="image/jpeg,image/png,image/webp"><label class="ava" for="a-photo"><img data-preview width="128" height="128" alt="Your chosen photo" hidden><span data-initial aria-hidden="true">+</span><b>Add photo</b></label></div>
+<div class="ava" aria-hidden="true"><img data-preview width="128" height="128" alt="" hidden><span data-initial>+</span></div>
 <div class="pbody"><p class="pname" data-live="name">Your name</p><p class="prole">Creative Media Intern applicant</p><p class="pplace">Kalyan office</p><p class="pabout" data-live="about">A few words about you will show here.</p><ul class="ptags"><li data-live="age" hidden></li><li data-live="portfolio" hidden></li></ul></div>
 <p class="who">Signed in as <b data-email></b> <button type="button" class="link" data-out>Sign out</button></p>
 </div>
 <div class="panel">
 <div data-view hidden><p class="done-k">Application sent</p><h3>Your profile is with us.</h3><p data-view-note>You can change it whenever you like.</p><button class="btn" type="button" data-edit>Edit</button></div>
 <div data-steps>
-<ol class="prog" aria-label="Steps"><li aria-current="step">You</li><li>Details</li><li>About</li></ol><div class="bar" aria-hidden="true"><i></i></div>
-<fieldset class="step on"><legend>Say hello</legend><p class="hint">Tap the circle on your card to add a photo. We crop it to a square and make it small before sending.</p>
-<div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required maxlength="80"></div></fieldset>
-<fieldset class="step"><legend>How we reach you</legend>
+<h3 class="form-h">Your details</h3><p class="hint">Fill in everything, then send once. Only the portfolio link and the last tick box are optional.</p>
+<div class="fields">
+<div class="f"><p class="lbl" id="a-photo-l">Profile photo <b>Required</b></p><input id="a-photo" class="vh" type="file" accept="image/jpeg,image/png,image/webp" aria-required="true" aria-labelledby="a-photo-l a-photo-t"><label class="drop" for="a-photo"><span class="thumb" aria-hidden="true"><img data-thumb width="72" height="72" alt="" hidden><span>+</span></span><span><b id="a-photo-t">Add your photo</b><small>JPG, PNG or WebP. We crop it to a square.</small></span></label></div>
+<div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required maxlength="80"></div>
 <div class="f"><label for="a-tel">Phone or WhatsApp</label><input id="a-tel" name="phone" type="tel" autocomplete="tel" required maxlength="24"></div>
 <div class="f"><label for="a-age">Age</label><input id="a-age" name="age" type="number" inputmode="numeric" min="18" max="99" required></div>
-<div class="f"><label for="a-link">Portfolio link (optional)</label><input id="a-link" name="portfolio" type="url" maxlength="300" placeholder="https://"></div></fieldset>
-<fieldset class="step"><legend>In your words</legend>
+<div class="f"><label for="a-link">Portfolio link (optional)</label><input id="a-link" name="portfolio" type="url" maxlength="300" placeholder="https://"></div>
 <div class="f"><label for="a-about">About yourself</label><textarea id="a-about" name="about" required maxlength="1500" placeholder="What you like making, what you have tried, and why you want this."></textarea></div>
 <input type="hidden" name="mode" value="office">
-<div class="pick"><label><input type="checkbox" name="consent" required> I agree that Brandspace may store these details to consider my application.</label><label><input type="checkbox" name="team"> If I am selected, show my name and photo on the Brandspace team page. (Optional)</label></div></fieldset>
+<div class="pick"><label><input type="checkbox" name="consent" required> I agree that Brandspace may store these details to consider my application.</label><label><input type="checkbox" name="team"> If I am selected, show my name and photo on the Brandspace About page. (Optional)</label></div>
+</div>
 <p class="err" role="alert" hidden></p>
-<div class="nav-b"><button class="back" type="button" data-back hidden>Back</button><button class="btn" type="submit">Next</button></div>
+<div class="nav-b"><button class="btn" type="submit">Send application</button></div>
 </div></div>
 </form>
 </div></section>
@@ -90,7 +90,7 @@
 <div class="foot-b"><p>© 2027 Brandspace, Kalyan, India</p><p><a href="/privacy-policy/">Privacy policy</a></p><p><a href="/terms/">Terms</a></p></div>
 </div></footer>
 <div class="wait" id="wait" aria-hidden="true"><div class="spin"></div></div>
-<script src="/js/main.js?v=ec25bbb9" defer></script>
-<script type="module" src="/js/careers.js?v=ec25bbb9"></script>
+<script src="/js/main.js?v=9538159e" defer></script>
+<script type="module" src="/js/careers.js?v=9538159e"></script>
 </body>
 </html>

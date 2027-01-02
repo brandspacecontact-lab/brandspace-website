@@ -30,15 +30,14 @@ export const monthName = m => f({ month: 'long', year: 'numeric' })(m + '-01'), 
 export const clock = t => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(t).replace(/\u202f/g, ' ');
 export const when = (t, today) => { const d = new Date(+t + 198e5).toISOString().slice(0, 10), n = gap(d, today); return n <= 0 ? 'today, ' + clock(t) : n === 1 ? 'yesterday, ' + clock(t) : n < 7 ? weekL(d) : full(d); };
 export const nice = (v, most = 1) => v == null ? '–' : Math.abs(v) >= 1e7 ? (v / 1e7).toFixed(1).replace('.0', '') + ' crore' : Math.abs(v) >= 1e5 ? (v / 1e5).toFixed(1).replace('.0', '') + ' lakh' : new Intl.NumberFormat('en-IN', { maximumFractionDigits: Number.isInteger(v) ? 0 : most }).format(v);
-export function count(el, to, most) { if (calm || !to || document.hidden) return void (el.textContent = nice(to, most)); const s = performance.now(), n = t => { const p = Math.min(1, (t - s) / 700), v = to * (1 - (1 - p) ** 4); el.textContent = nice(p === 1 ? to : Number.isInteger(to) ? Math.round(v) : Math.round(v * 10) / 10, most); p < 1 && requestAnimationFrame(n); }; requestAnimationFrame(n); }
 
 /* a line chart: one line, its earlier period in grey, a reading line under the finger and a table */
 export function chart({ now, before = [], from, days, label, down = false, unit = '' }) {
   const wrap = h('div', { cls: 'chart' }), at = new Map(now), old = new Map(before), xs = Array.from({ length: days }, (_, i) => add(from, i)), tip = h('div', { cls: 'tip', hidden: true });
   const vals = [...now, ...before].map(p => p[1]), hi = Math.max(...vals), lo = Math.min(...vals), flat = down || lo > hi * .6, step = (r => { const p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 5, 10].find(k => k * p >= r) * p; })(Math.max((hi - (flat ? lo : 0)) / 3, down || hi < 6 ? .5 : 1)), a = flat ? Math.max(0, Math.floor(lo / step) * step) : 0, b = Math.max(a + step, Math.ceil(hi / step) * step);
   let W = 0, hot = -1, first = true;
-  function draw() {
-    const w = wrap.clientWidth; if (!w || w === W) return; W = w; const H = w < 520 ? 220 : 300, L = 8 + Math.max(...[a, b].map(v => nice(v).length)) * 8, R = 14, T = 14, B = 30, X = i => L + (w - L - R) * (days < 2 ? .5 : i / (days - 1)), Y = v => { const t = (v - a) / (b - a || 1); return T + (H - T - B) * (down ? t : 1 - t); };
+  function draw(w) {
+    if (!w || w === W) return; W = w; const H = w < 520 ? 220 : 300, L = 8 + Math.max(...[a, b].map(v => nice(v).length)) * 8, R = 14, T = 14, B = 30, X = i => L + (w - L - R) * (days < 2 ? .5 : i / (days - 1)), Y = v => { const t = (v - a) / (b - a || 1); return T + (H - T - B) * (down ? t : 1 - t); };
     const path = m => xs.map((d, i) => m.has(d) ? [X(i), Y(m.get(d))] : null).filter(Boolean).map((p, i) => (i ? 'L' : 'M') + p.map(v => v.toFixed(1))).join(''), shift = new Map([...old].map(([d, v]) => [add(d, days), v])), line = path(at), pts = xs.map((d, i) => at.has(d) ? i : -1).filter(i => i >= 0), base = down ? T : H - B;
     const g = [], id = 'g' + Math.random().toString(36).slice(2, 8); for (let v = a; v <= b + 1e-9; v += step) g.push(sv('line', { x1: L, x2: w - R, y1: Y(v), y2: Y(v), class: 'grid' }), sv('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, nice(Math.round(v * 100) / 100)));
     const every = Math.max(1, Math.ceil(days / Math.max(2, Math.floor((w - L) / 76)))); xs.forEach((d, i) => { if ((days - 1 - i) % every === 0) g.push(sv('text', { x: X(i), y: H - 8, 'text-anchor': i === days - 1 ? 'end' : i ? 'middle' : 'start' }, days <= 7 ? week(d) : short(d))); });
@@ -48,7 +47,9 @@ export function chart({ now, before = [], from, days, label, down = false, unit 
     s.addEventListener('pointermove', e => show(Math.max(0, Math.min(days - 1, Math.round((e.clientX - s.getBoundingClientRect().left - L) / (w - L - R) * (days - 1)))))); s.addEventListener('pointerleave', () => show(-1)); s.addEventListener('blur', () => show(-1)); s.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); show(Math.max(0, Math.min(days - 1, (hot < 0 ? days - 1 : hot) + (hot < 0 ? 0 : k)))); } });
     wrap.replaceChildren(s, tip); first = false;
   }
-  new ResizeObserver(draw).observe(wrap);
+  // drawn a frame after it is on the screen (or near it); the width comes from the observer, so no forced layout
+  const size = new ResizeObserver(([e]) => draw(Math.round(e.contentRect.width))), near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return void (first = false); near.disconnect(); size.observe(wrap); }, { rootMargin: '200px' });
+  near.observe(wrap);
   const key = h('p', { cls: 'key' }, h('span', {}, h('i', { cls: 'k1' }), `Last ${days} days`), before.length > 1 ? h('span', {}, h('i', { cls: 'k2' }), `The ${days} days before`) : null);
   const table = h('details', { cls: 'tab' }, h('summary', {}, 'See every day in a table')); table.addEventListener('toggle', () => { if (table.open && !table.querySelector('table')) table.append(h('div', { cls: 'scroll', tabindex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Day'), h('th', {}, label), before.length ? h('th', {}, `${days} days earlier`) : null)), h('tbody', {}, [...xs].reverse().map(d => h('tr', {}, h('td', {}, long(d)), h('td', {}, nice(at.get(d))), before.length ? h('td', {}, nice(old.get(add(d, -days)))) : null)))))); });
   return h('div', { cls: 'chart-b' }, key, wrap, table);

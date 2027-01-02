@@ -3,11 +3,12 @@ import { Err, str, isDate, isId, isEmail, now, today, addDays } from './util.js'
 import { isMetric, CHANNELS, KINDS } from './metrics.js';
 import { note } from './db.js';
 import { overview } from './portal.js';
-import { applicants } from './careers.js';
+import { applicants, picture, checkPhoto } from './careers.js';
 const num = v => { if (v === '' || v == null) return null; const n = Number(v); if (!Number.isFinite(n) || Math.abs(n) > 1e12) throw new Err(400, 'Please write a number.'); return n; };
 const one = (v, list, d) => list.includes(v) ? v : d, flag = v => v === false || v === 0 || v === '0' ? 0 : 1;
 const date = (v, need = true) => { if (!v && !need) return null; if (!isDate(v)) throw new Err(400, 'Please choose a date.'); return v; };
 const link = v => { const s = str(v, 400); if (s && !/^https:\/\/[^\s"<>]+$/.test(s)) throw new Err(400, 'A link must start with https://'); return s; };
+const TITLES = ['Sir', 'Ma\'am', ''];
 const T = { // every table that may be edited, field by field
   services: r => ({ name: str(r.name, 120, { need: true, name: 'The service' }), detail: str(r.detail, 600), status: one(r.status, ['active', 'paused'], 'active'), sort: num(r.sort) || 0 }),
   goals: r => ({ title: str(r.title, 160, { need: true, name: 'The goal' }), detail: str(r.detail, 600), unit: str(r.unit, 30), start_value: num(r.start_value), target_value: num(r.target_value), current_value: num(r.current_value), due: date(r.due, false), status: one(r.status, ['open', 'reached', 'stopped'], 'open'), sort: num(r.sort) || 0 }),
@@ -29,10 +30,11 @@ export async function save(q, u, b) {
   if (table === 'users') {
     const email = String(r.email || '').trim().toLowerCase(); if (!isEmail(email)) throw new Err(400, 'Please check the email address.');
     const role = one(r.role, ['client', 'admin'], 'client'), cid = role === 'client' ? client || r.client_id : null; if (role === 'client' && !await q.one('SELECT id FROM clients WHERE id=?', cid || '')) throw new Err(400, 'Please choose the client.');
+    const title = r.title ?? null; if (title !== null && !TITLES.includes(title)) throw new Err(400, 'Please choose how we greet this person.'); // missing: keep it, or Sir for a new person
     const old = await q.one('SELECT id,email,client_id,role FROM users WHERE email=?', email); if (old && old.id !== id) throw new Err(409, 'This email already has access.');
     if (id) { const cur = await q.one('SELECT id,email FROM users WHERE id=?', id); if (!cur) throw new Err(404, 'This person was not found.'); if (cur.id === u.id && (role !== 'admin' || !flag(r.active))) throw new Err(400, 'You cannot remove your own access.');
-      await q.run('UPDATE users SET email=?,name=?,role=?,client_id=?,active=?,google_sub=CASE WHEN email=? THEN google_sub ELSE NULL END WHERE id=?', email, str(r.name, 80), role, cid, flag(r.active), email, id); await q.run('DELETE FROM sessions WHERE user_id=? AND user_id<>?', id, u.id); }
-    else await q.run('INSERT INTO users (email,name,role,client_id,created_at) VALUES (?,?,?,?,?)', email, str(r.name, 80), role, cid, t);
+      await q.run('UPDATE users SET email=?,name=?,title=COALESCE(?,title),photo=CASE WHEN email=? THEN photo ELSE NULL END,photo_type=CASE WHEN email=? THEN photo_type ELSE NULL END,photo_at=CASE WHEN email=? THEN photo_at ELSE NULL END,role=?,client_id=?,active=?,google_sub=CASE WHEN email=? THEN google_sub ELSE NULL END WHERE id=?', email, str(r.name, 80), title, email, email, email, role, cid, flag(r.active), email, id); await q.run('DELETE FROM sessions WHERE user_id=? AND user_id<>?', id, u.id); }
+    else await q.run('INSERT INTO users (email,name,title,role,client_id,created_at) VALUES (?,?,?,?,?,?)', email, str(r.name, 80), title ?? 'Sir', role, cid, t);
     await note(q, u.email, id ? 'changed access' : 'gave access', `${email} ${cid || 'admin'}`); return { ok: true };
   }
   if (!await q.one('SELECT id FROM clients WHERE id=?', client || '')) throw new Err(400, 'Please choose the client.');
@@ -64,10 +66,19 @@ export async function importRows(q, u, { client, rows }) { // numbers from a fil
   for (let i = 0; i < l.length; i += 100) await q.batch(l.slice(i, i + 100).map(r => q.prep(`INSERT INTO metrics (client_id,channel,metric,date,value,source) VALUES (?,?,?,?,?,'admin') ON CONFLICT(client_id,channel,metric,date) DO UPDATE SET value=excluded.value,source='admin'`, ...r)));
   await note(q, u.email, 'added numbers', `${client} ${l.length}`); return { saved: l.length };
 }
+export async function savePicture(q, u, { kind, client, id, data }) { // a client's logo or a person's photo; no data takes it away
+  if (kind !== 'logo' && kind !== 'photo') throw new Err(400, 'This cannot be saved.');
+  const type = data ? checkPhoto(data) : null, t = data ? now() : null, pic = data || null;
+  const m = kind === 'logo' ? await q.run('UPDATE clients SET logo=?,logo_type=?,logo_at=? WHERE id=?', pic, type, t, String(client || '')) : await q.run('UPDATE users SET photo=?,photo_type=?,photo_at=? WHERE id=?', pic, type, t, Number(id) || 0);
+  if (!m.changes) throw new Err(404, kind === 'logo' ? 'This client was not found.' : 'This person was not found.');
+  await note(q, u.email, `${data ? 'added' : 'removed'} ${kind}`, kind === 'logo' ? client : id); return { at: t };
+}
+export const personPhoto = async (q, id) => picture(await q.one('SELECT photo,photo_type FROM users WHERE id=?', Number(id) || 0), 'private, max-age=3600');
 export async function home(q, env) {
+  const cols = 'id,name,status,start_date,plan_name,plan_note,website,contact_name,contact_wa,created_at,updated_at,logo_at'; // never the picture itself
   const t = today(), [clients, enquiries, team, google, office, log, applied] = await Promise.all([
-    q.all(`SELECT c.*,(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1) AS today_all,(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1 AND w.status='done') AS today_done,(SELECT COUNT(*) FROM users u WHERE u.client_id=c.id) AS people,(SELECT MAX(last_login) FROM users u WHERE u.client_id=c.id) AS seen FROM clients c ORDER BY c.status,c.name`, t, t),
-    q.all('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 100'), q.all(`SELECT id,email,name,role,active,last_login FROM users WHERE role='admin' ORDER BY id`),
+    q.all(`SELECT ${cols.split(',').map(x => 'c.' + x).join(',')},(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1) AS today_all,(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id AND w.date=? AND w.visible=1 AND w.status='done') AS today_done,(SELECT COUNT(*) FROM users u WHERE u.client_id=c.id) AS people,(SELECT MAX(last_login) FROM users u WHERE u.client_id=c.id) AS seen FROM clients c ORDER BY c.status,c.name`, t, t),
+    q.all('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 100'), q.all(`SELECT id,email,name,title,photo_at,role,active,last_login FROM users WHERE role='admin' ORDER BY id`),
     q.one(`SELECT note,updated_at FROM secrets WHERE name='google'`), q.one(`SELECT value FROM meta WHERE name='office_push'`), q.all('SELECT who,action,target,created_at FROM audit ORDER BY id DESC LIMIT 30'),
     applicants(q),
   ]);
@@ -75,8 +86,8 @@ export async function home(q, env) {
   return { today: t, clients, enquiries, applicants: applied, team, google: g, office: office ? JSON.parse(office.value) : null, log, set: { google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), office: !!env.OFFICE_KEY, data: !!env.DATA_KEY, key: !!env.GOOGLE_API_KEY, meta: !!env.META_TOKEN } };
 }
 export async function full(q, c) {
-  const [o, people, conns, work, keywords, latest] = await Promise.all([overview(q, c), q.all('SELECT id,email,name,role,active,last_login FROM users WHERE client_id=? ORDER BY id', c.id), q.all('SELECT * FROM connections WHERE client_id=?', c.id),
+  const [o, people, conns, work, keywords, latest] = await Promise.all([overview(q, c), q.all('SELECT id,email,name,title,photo_at,role,active,last_login FROM users WHERE client_id=? ORDER BY id', c.id), q.all('SELECT * FROM connections WHERE client_id=?', c.id),
     q.all('SELECT * FROM work WHERE client_id=? AND visible=1 AND date BETWEEN ? AND ? ORDER BY date,id', c.id, addDays(today(), -31), addDays(today(), 45)), q.all('SELECT * FROM keywords WHERE client_id=? ORDER BY position IS NULL,position', c.id), q.all('SELECT channel,metric,MAX(date) AS date,value,source FROM metrics WHERE client_id=? GROUP BY channel,metric', c.id)]);
-  return { ...o, row: await q.one('SELECT * FROM clients WHERE id=?', c.id), people, conns, work, keywords, latest, channels: CHANNELS, kinds: KINDS };
+  return { ...o, row: await q.one('SELECT id,name,status,start_date,plan_name,plan_note,website,contact_name,contact_wa,logo_at FROM clients WHERE id=?', c.id), people, conns, work, keywords, latest, channels: CHANNELS, kinds: KINDS };
 }
 export async function enquiryStatus(q, u, { id, status }) { await q.run('UPDATE enquiries SET status=?,updated_at=? WHERE id=?', one(status, ['new', 'talking', 'won', 'closed'], 'new'), now(), id); return { ok: true }; }

@@ -9,11 +9,11 @@ async function applicant(req, q) {
   const t = cookie(req, APPLY); if (!/^[\w-]{40,60}$/.test(t)) return null;
   return q.one('SELECT google_sub,email,name FROM applicant_sessions WHERE hash=? AND expires_at>?', await sha(t), now());
 }
-const picture = row => {
+export const picture = (row, cache = 'no-store') => {
   if (!row?.photo) throw new Err(404, 'There is no picture here.');
-  return new Response(Uint8Array.from(atob(row.photo), c => c.charCodeAt(0)), { headers: { 'content-type': row.photo_type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'content-disposition': 'inline', 'content-security-policy': "default-src 'none'" } });
+  return new Response(Uint8Array.from(atob(row.photo), c => c.charCodeAt(0)), { headers: { 'content-type': row.photo_type, 'cache-control': cache, ...(cache.startsWith('private') ? { vary: 'Cookie' } : {}), 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'content-disposition': 'inline', 'content-security-policy': "default-src 'none'" } });
 };
-function checkPhoto(data) { // the real first bytes decide the type, not what the sender says
+export function checkPhoto(data) { // the real first bytes decide the type, not what the sender says
   if (typeof data !== 'string' || data.length > Math.ceil(MAX_PHOTO / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) throw new Err(400, 'The photo is too large or could not be read. Please choose another one.');
   let b; try { b = atob(data); } catch { throw new Err(400, 'The photo could not be read.'); }
   const type = b.startsWith('\xFF\xD8\xFF') ? 'image/jpeg' : b.startsWith('\x89PNG\r\n\x1a\n') ? 'image/png' : b.startsWith('RIFF') && b.slice(8, 12) === 'WEBP' ? 'image/webp' : null;

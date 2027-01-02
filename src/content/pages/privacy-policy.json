@@ -2,7 +2,7 @@
  "title": "Privacy Policy | Brandspace",
  "description": "What Brandspace collects through this website and the client portal, why we collect it, who handles it, and how to ask for a copy or deletion.",
  "h1": "Privacy policy",
- "answer": "Last updated: 31 December 2026. This policy explains what Brandspace collects through this website and the client portal, why, who else handles it, and how you can ask for a copy or have it deleted. We collect what we need to answer you and do the work. We do not sell personal information.",
+ "answer": "Last updated: 2 January 2027. This policy explains what Brandspace collects through this website and the client portal, why, who else handles it, and how you can ask for a copy or have it deleted. We collect what we need to answer you and do the work. We do not sell personal information.",
  "sections": [
   {
    "id": "who",
@@ -26,7 +26,8 @@
    "text": [
     "The portal is for our clients, and you sign in with a Google account. Google then sends us your name, email address, profile picture and Google account ID. We use them only to sign you in and open the right client account.",
     "Signing in does not give us access to your Gmail, Google Drive or contacts, and we never see your Google password.",
-    "The portal also holds the information we need to run your work: your plan and services, goals and strategy, monthly plan, weekly schedule, daily tasks and past work."
+    "The portal also holds the information we need to run your work: your plan and services, goals and strategy, monthly plan, weekly schedule, daily tasks and past work.",
+    "Our team may add your photo and your business logo to your portal, to greet you. They are stored in our database on Cloudflare and shown only after sign-in: your photo to you and the Brandspace team, the logo to the people with access to your business's portal and the Brandspace team. Ask us and we will remove them."
    ]
   },
   {

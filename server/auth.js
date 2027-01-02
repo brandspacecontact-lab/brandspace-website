@@ -53,7 +53,7 @@ export async function back(req, env, url, q) {
 }
 export async function who(req, q) {
   const t = cookie(req, SESSION); if (!/^[\w-]{40,60}$/.test(t)) return null;
-  return q.one(`SELECT u.id,u.email,u.name,u.role,u.client_id,u.picture FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=? AND s.expires_at>? AND u.active=1`, await sha(t), now());
+  return q.one(`SELECT u.id,u.email,u.name,u.title,u.photo_at,u.role,u.client_id,u.picture FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=? AND s.expires_at>? AND u.active=1`, await sha(t), now());
 }
 export async function out(req, q) { const t = cookie(req, SESSION); if (t) await q.run('DELETE FROM sessions WHERE hash=?', await sha(t)); return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': setCookie(SESSION, '', 0), 'cache-control': 'no-store', 'clear-site-data': '"cache"' } }); }
 export const need = (u, role) => { if (!u) throw new Err(401, 'Please sign in.'); if (role && u.role !== role) throw new Err(403, 'This part is only for the Brandspace team.'); return u; };

@@ -59,4 +59,33 @@ const add = (sub2, status, shown, days) => sql.prepare("INSERT INTO applicants (
 add('old-no', 'not selected', 0, 70); add('old-new', 'new', 0, 70); add('old-selected', 'selected', 0, 70); add('old-shown', 'new', 1, 70); add('recent', 'not selected', 0, 50);
 r = await g('admin/home', admin); const left = r.b.applicants.map(x => x.name).filter(x => /^(old|recent)/.test(x)).sort().join();
 ok('deleted after 2 months, selected and shown stay', left === 'old-selected,old-shown,recent', left); sql.exec("DELETE FROM applicants WHERE google_sub LIKE 'old-%' OR google_sub='recent'"); sql.close();
+/* how people are greeted, and their private pictures */
+const find = async e => (await g('admin/client?client=second-client', admin)).b.people.find(p => p.email === e), who2 = 'title@example.com';
+const keepUser = (row, id) => po('admin/save', { table: 'users', client: 'second-client', id, row: { email: who2, name: 'Tara', role: 'client', active: true, ...row } }, admin);
+ok('new person', (await keepUser({})).s === 200); let tp = await find(who2); ok('new person is Sir', tp?.title === 'Sir', JSON.stringify(tp));
+ok('title saved', (await keepUser({ title: "Ma'am" }, tp.id)).s === 200 && (await find(who2)).title === "Ma'am"); ok('missing title stays', (await keepUser({}, tp.id)).s === 200 && (await find(who2)).title === "Ma'am");
+ok('bad title', (await keepUser({ title: 'King' }, tp.id)).s === 400); ok('no title allowed', (await keepUser({ title: '' }, tp.id)).s === 200 && (await find(who2)).title === '');
+await po('admin/remove', { table: 'users', client: 'second-client', id: tp.id }, admin);
+r = await g('portal', client2); ok('client has me.title', r.b.me?.title === 'Sir', JSON.stringify(r.b.me)); ok('client gets no as', !('as' in r.b.me)); ok('client sees no other names', !/Ravi|other@example\.com|Test Admin/.test(JSON.stringify(r.b)));
+r = await g('portal?client=sample-cafe', admin); ok('admin sees the greeting, no email', Object.keys(r.b.me.as || {}).sort().join() === 'name,title' && !JSON.stringify(r.b.me.as).includes('@'), JSON.stringify(r.b.me));
+const other2 = await login('other@example.com'), IMG = n => Buffer.from(`RIFF0000WEBP${n}`).toString('base64'), one = IMG('logo-of-first'), two = IMG('logo-of-second'), face = IMG('face-of-first');
+const person1 = (await g('admin/client?client=sample-cafe', admin)).b.people.find(p => p.email === 'client@example.com'), v1 = (await g('portal/pulse', client2)).b.v;
+const up = (b, u = admin) => po('admin/picture', b, u);
+ok('logo saved', (await up({ kind: 'logo', client: 'sample-cafe', data: one })).s === 200 && (await up({ kind: 'logo', client: 'second-client', data: two })).s === 200); ok('photo saved', (await up({ kind: 'photo', id: person1.id, data: face })).s === 200);
+ok('pulse notices pictures', (await g('portal/pulse', client2)).b.v !== v1);
+ok('client cannot upload', (await up({ kind: 'logo', client: 'sample-cafe', data: one }, client2)).s === 403); ok('bad picture type', (await up({ kind: 'logo', client: 'sample-cafe', data: Buffer.from('<svg onload=alert(1)>').toString('base64') })).s === 400); ok('big picture', [400, 413].includes((await up({ kind: 'photo', id: person1.id, data: 'A'.repeat(310000) })).s));
+const get = async (p, u) => { const x = await fetch(B + '/api/' + p, { headers: u ? { cookie: u.j.h } : {} }); return { s: x.status, c: x.headers.get('cache-control'), d: Buffer.from(await x.arrayBuffer()).toString('base64') }; };
+let x = await get('portal/logo', client2); ok('own logo, private cache', x.s === 200 && x.d === one && x.c.startsWith('private'), JSON.stringify(x)); ok('cannot pick another logo', (await get('portal/logo?client=second-client', client2)).d === one); ok('other client gets own logo', (await get('portal/logo?client=sample-cafe', other2)).d === two);
+ok('own photo', (await get('portal/photo', client2)).d === face); ok('other client has no photo', (await get('portal/photo?client=sample-cafe', other2)).s === 404); ok('admin views as client', (await get('portal/photo?client=sample-cafe', admin)).d === face && (await get('admin/photo?id=' + person1.id, admin)).d === face);
+ok('client cannot use admin photo', (await get('admin/photo?id=' + person1.id, client2)).s === 403); for (const p of ['portal/logo?client=sample-cafe', 'portal/photo?client=sample-cafe', 'admin/photo?id=' + person1.id]) { ok('no login: ' + p, (await get(p)).s === 401); ok('applicant kept out: ' + p, (await get(p, ap)).s === 401); }
+for (const [p, u] of [['portal', client2], ['admin/home', admin], ['admin/client?client=sample-cafe', admin]]) ok('no base64 in ' + p, !(await g(p, u).then(y => [one, two, face].some(v => JSON.stringify(y.b).includes(v)))));
+ok('versions only', (await g('portal', client2)).b.client.logo_at > 0 && (await g('portal', client2)).b.me.photo_at > 0);
+await up({ kind: 'logo', client: 'sample-cafe' }); await up({ kind: 'logo', client: 'second-client' }); await up({ kind: 'photo', id: person1.id }); ok('removed', (await get('portal/logo', client2)).s === 404 && (await get('portal/photo', client2)).s === 404);
+/* a row reused for another email never shows the earlier person's photo */
+const mail = 'reuse@example.com', row = e => ({ table: 'users', client: 'second-client', row: { email: e, name: 'R', role: 'client', active: true } }), findR = async e => (await g('admin/client?client=second-client', admin)).b.people.find(p => p.email === e);
+await po('admin/save', row(mail), admin); const pid = (await findR(mail)).id; await po('admin/picture', { kind: 'photo', id: pid, data: face }, admin);
+await po('admin/save', { ...row(mail), id: pid }, admin); ok('same email keeps the photo', (await findR(mail)).photo_at > 0);
+const vy = await fetch(B + '/api/admin/photo?id=' + pid, { headers: { cookie: admin.j.h } }); ok('private picture varies on cookie', vy.headers.get('vary') === 'Cookie');
+await po('admin/save', { ...row('new-' + mail), id: pid }, admin); ok('new email clears the photo', (await findR('new-' + mail)).photo_at === null && (await g('admin/photo?id=' + pid, admin)).s === 404);
+await po('admin/remove', { table: 'users', client: 'second-client', id: pid }, admin);
 console.log(bad ? `${bad} of ${n} failed` : `all ${n} checks passed`); process.exit(bad ? 1 : 0);
